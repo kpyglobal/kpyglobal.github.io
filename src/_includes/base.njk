@@ -7,6 +7,7 @@
   <meta name="description" content="Kristen Pin-Chun Yang, Ph.D. — translational and community-based nutrition research across Taiwan, India, the Pacific, and the United States.">
   {% set other = ('/zh' + page.url) if lang == 'en' else page.url.slice(3) %}
   <link rel="alternate" hreflang="{{ 'zh-Hant' if lang == 'en' else 'en' }}" href="{{ other }}">
+  <link rel="preload" href="/assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
 </head>
@@ -33,7 +34,7 @@
   <div class="hero">
     <img class="avatar" src="/images/profile.jpg" alt="{{ site.name }}" width="96" height="96">
     <div>
-      <div class="name">{{ site.home[lang] }}</div>
+      <h1 class="name">{{ site.home[lang] }}</h1>
       <div class="creds">Ph.D., CDM, CFPP</div>
       <div class="role">{{ site.role[lang] }}</div>
     </div>
