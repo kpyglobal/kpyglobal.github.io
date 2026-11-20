@@ -1,2 +1,4 @@
 _舊版_academicpages/
 .DS_Store
+node_modules/
+_site/

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ 'zh-Hant' if lang == 'zh' else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="Kristen Pin-Chun Yang, Ph.D. — translational and community-based nutrition research across Taiwan, India, the Pacific, and the United States.">
+  {% set other = ('/zh' + page.url) if lang == 'en' else page.url.slice(3) %}
+  <link rel="alternate" hreflang="{{ 'zh-Hant' if lang == 'en' else 'en' }}" href="{{ other }}">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body data-lang="{{ lang }}">
+<a class="skip" href="#main">{{ 'Skip to content' if lang == 'en' else '跳到內容' }}</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ '/' if lang == 'en' else '/zh/' }}">{{ site.name }}</a>
+    <nav class="nav" aria-label="Main">
+      {% for item in site.nav[lang] %}
+        <a href="{{ ('' if lang == 'en' else '/zh') + '/' + item[0] + '/' }}"{% if section == item[0] %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+      {% endfor %}
+    </nav>
+    <div class="langswitch" role="group" aria-label="Language">
+      <a href="{{ page.url if lang == 'en' else other }}" data-set-lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+      <span aria-hidden="true">|</span>
+      <a href="{{ other if lang == 'en' else page.url }}" data-set-lang="zh" hreflang="zh-Hant"{% if lang == 'zh' %} aria-current="true"{% endif %}>中</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="content">
+  {% if section == 'index' %}
+  <div class="hero">
+    <img class="avatar" src="/images/profile.jpg" alt="{{ site.name }}" width="96" height="96">
+    <div>
+      <div class="name">{{ site.home[lang] }}</div>
+      <div class="creds">Ph.D., CDM, CFPP</div>
+      <div class="role">{{ site.role[lang] }}</div>
+    </div>
+  </div>
+  {% endif %}
+  {{ content | safe }}
+</main>
+
+<footer class="footer">
+  <div>
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a> ·
+    <a href="mailto:{{ site.emailWork }}">{{ site.emailWork }}</a> ·
+    <a href="{{ site.github }}">GitHub</a>{% if site.linkedin %} · <a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
+  </div>
+  <div>© 2026 {{ site.name }}</div>
+</footer>
+</body>
+</html>
