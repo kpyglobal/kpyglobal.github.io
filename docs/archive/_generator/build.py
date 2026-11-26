@@ -11,7 +11,7 @@ def t(en, zh):
 EMAILS = ["Kristen.Yang@austin.utexas.edu"]
 GITHUB = "https://github.com/kpyglobal"      # 例：https://github.com/你的帳號
 LINKEDIN = "https://www.linkedin.com/in/kristen-p-yang"    # 例：https://www.linkedin.com/in/你的帳號
-SCHOLAR = ""     # Google Scholar（如果有）
+SCHOLAR = "https://scholar.google.com/citations?user=yU73QM8AAAAJ&hl=en"     # Google Scholar（如果有）
 ORCID = "https://orcid.org/0000-0003-4123-9192"       # ORCID（如果有）
 
 ICON = {
