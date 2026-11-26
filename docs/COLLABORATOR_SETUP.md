@@ -9,7 +9,7 @@ Once everyone has finished setup, this file can be deleted in a normal Pull Requ
 1. Ask the owner (Kristen) to invite your GitHub account with Write access, then accept the invitation at https://github.com/kpyglobal/kpyglobal.github.io/invitations while logged in as that account.
 2. Install git and the GitHub CLI (`gh`). Log in: `gh auth login` (GitHub.com, HTTPS).
 3. Clone: `gh repo clone kpyglobal/kpyglobal.github.io`
-4. Read `README.md` and `docs/HANDOFF.md`.
+4. Read `docs/STATUS.md` first, then `README.md` and `docs/HANDOFF.md`.
 5. Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
 
 ## Every work session
@@ -18,7 +18,8 @@ Once everyone has finished setup, this file can be deleted in a normal Pull Requ
 2. Branch: `git checkout -b short-description`.
 3. Edit, preview, commit with a short English message.
 4. `git push -u origin short-description`, then `gh pr create`. Describe what changed and why.
-5. Someone else reviews and merges. Never push straight to `main`. Never force push.
+5. Update `docs/STATUS.md` in the same PR (tick items, add a log line).
+6. Someone else reviews and merges. Never push straight to `main`. Never force push.
 
 ## Content rules
 

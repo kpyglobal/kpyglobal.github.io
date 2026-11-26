@@ -21,7 +21,7 @@ Open http://localhost:8000. Press Ctrl+C in the terminal to stop.
 | `images/` | Photos. |
 | `files/CV_Yang.pdf` | Downloadable CV. Must not contain a phone number. |
 | `CNAME`, `.nojekyll` | Needed for GitHub Pages and the custom domain. Do not delete. |
-| `docs/` | Handoff notes, collaborator setup, archived old files. |
+| `docs/` | `STATUS.md` (progress and change log, read first), handoff notes, collaborator setup, archived old files. |
 
 The header and footer are repeated in every page. If you change navigation or contact links, change it in all six pages.
 
