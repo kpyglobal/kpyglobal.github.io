@@ -9,8 +9,8 @@ def t(en, zh):
 
 # ---- 之後只要在這裡填網址，左側／聯絡區就會自動出現圖示 ----
 EMAILS = ["Kristen.Yang@austin.utexas.edu"]
-GITHUB = ""      # 例：https://github.com/你的帳號
-LINKEDIN = ""    # 例：https://www.linkedin.com/in/你的帳號
+GITHUB = "https://github.com/kpyglobal"      # 例：https://github.com/你的帳號
+LINKEDIN = "https://www.linkedin.com/in/kristen-p-yang"    # 例：https://www.linkedin.com/in/你的帳號
 SCHOLAR = ""     # Google Scholar（如果有）
 ORCID = ""       # ORCID（如果有）
 
