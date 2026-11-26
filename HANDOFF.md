@@ -87,7 +87,7 @@ kristenyang-site/
 這是學術網站，**事實錯誤的代價很高**，請嚴守：
 
 1. **她還不是美國 RDN**。只能寫「RDN pathway / 預計 2027」。她有的是台灣營養師（2022）和美國 CDM®、CFPP®（2025）。
-2. **電話（號碼已從此檔移除）不上網站**，CV PDF 要拿掉電話才能放 `files/CV_Yang.pdf`。不要把含電話的原始 CV 提交進 git。
+2. **電話 [phone redacted] 不上網站**，CV PDF 要拿掉電話才能放 `files/CV_Yang.pdf`。不要把含電話的原始 CV 提交進 git。
 3. CV 原文有一條標註 `[Confirm award distinction]`（2016 碩士論文競賽），**名次未確認，網站沒有放**。要放就先問她。
 4. **不要把 Advisors（Tammy Bray、Sunil Khanna）放在學歷那行**，她明確要求刪掉。（SCOPE 計畫的 PI 是 Tammy Bray，這個在研究頁保留是事實歸屬，沒問題。）
 5. 演講日期只寫年份，不要編造月份。（第一版我曾亂填月份，已修正。）
