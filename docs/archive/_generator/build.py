@@ -12,7 +12,7 @@ EMAILS = ["Kristen.Yang@austin.utexas.edu"]
 GITHUB = "https://github.com/kpyglobal"      # 例：https://github.com/你的帳號
 LINKEDIN = "https://www.linkedin.com/in/kristen-p-yang"    # 例：https://www.linkedin.com/in/你的帳號
 SCHOLAR = ""     # Google Scholar（如果有）
-ORCID = ""       # ORCID（如果有）
+ORCID = "https://orcid.org/0000-0003-4123-9192"       # ORCID（如果有）
 
 ICON = {
  "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
