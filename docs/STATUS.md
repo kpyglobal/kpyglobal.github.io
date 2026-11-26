@@ -9,7 +9,6 @@ Shared progress record for Kristen, Larry and any assistant. Read this first to 
 - [ ] Add field photos (Bengaluru, Lanyu, etc.) (waiting on Kristen)
 - [ ] Research map: labels too small on phones
 - [ ] CV page: short; decide whether the PDF should be the main item
-- [ ] Confirm Chinese-free site is final (no Chinese name wanted)
 - [ ] Go live: make repo public, enable Pages from `main`, add DNS in Squarespace (never touch MX). Needs Kristen's approval.
 - [ ] Delete `docs/COLLABORATOR_SETUP.md` once all collaborators are set up
 
@@ -24,6 +23,7 @@ Shared progress record for Kristen, Larry and any assistant. Read this first to 
 - [x] Confirm CV PDF has no phone number (2026-11-26)
 - [x] Invite Larry (GeoLarryLai) with Write access; accepted (2026-11-26)
 - [x] README, handoff notes, collaborator setup guide (2026-11-26)
+- [x] Confirmed with Kristen: site stays English, no Chinese name (2026-11-26)
 - [x] Full review: mobile width, links, contrast, metadata (2026-11-26)
 
 ## Log (newest first)
