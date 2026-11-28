@@ -1,0 +1,226 @@
+"""Pins, place-card text, local-taste cards and art briefs for build_travel.py.
+Facts only from refs/facebook (travel-history.md, index.md, fanpage/index.md, recipes-raw.md)."""
+
+# One pin per country; the US gets 3 (Larry, t299u). id: (name, lon, lat, iso, region)
+PINS = {
+    "us-pnw": ("Pacific Northwest", -122.5, 46.0, "USA", "north-america"),
+    "us-ca": ("California", -122.3, 38.0, "USA", "north-america"),
+    "us-hi": ("Hawaii", -155.5, 19.6, "USA", "north-america"),
+    "canada": ("Canada", -123.1, 49.3, "CAN", "north-america"),
+    "taiwan": ("Taiwan", 121.0, 23.7, "TWN", "taiwan"),
+    "japan": ("Japan", 138.0, 36.5, "JPN", "japan-korea"),
+    "korea": ("Korea", 127.8, 36.4, "KOR", "japan-korea"),
+    "hong-kong": ("Hong Kong", 114.17, 22.3, "HKG", "southeast-asia"),
+    "thailand": ("Thailand", 100.5, 13.75, "THA", "southeast-asia"),
+    "singapore": ("Singapore", 103.82, 1.35, "SGP", "southeast-asia"),
+    "malaysia": ("Malaysia", 102.25, 2.2, "MYS", "southeast-asia"),
+    "india": ("India", 77.6, 12.97, "IND", "southeast-asia"),
+    "switzerland": ("Switzerland", 8.3, 46.8, "CHE", "europe"),
+    "united-kingdom": ("United Kingdom", -0.13, 51.5, "GBR", "europe"),
+    "iceland": ("Iceland", -19.0, 64.9, "ISL", "europe"),
+    "australia": ("Australia", 147.0, -27.0, "AUS", "oceania"),
+    "new-zealand": ("New Zealand", 170.5, -44.0, "NZL", "oceania"),
+    "palau": ("Palau", 134.5, 7.5, "PLW", "oceania"),
+}
+# Kitchen-only countries (not visited): pins on the Europe page only.
+KITCHEN_PINS = {
+    "spain": ("Spain (kitchen)", -3.7, 40.4, "ESP", "europe"),
+    "italy": ("Italy (kitchen)", 12.5, 42.5, "ITA", "europe"),
+}
+ALL_PINS = dict(PINS, **KITCHEN_PINS)
+
+R = "refs/facebook/"
+M = "refs/facebook/personal-more/"
+NOPPL = "; scene only, remove/omit people"
+
+def P(id, pin, name, zh, years, icon, detail, over, ref="", brief="", people=False, feel=None, feel_src=None, raw=False):
+    return dict(id=id, pin=pin, name=name, zh=zh, years=years, icon=icon, detail=detail, raw=raw, over=over,
+                feel=feel, feel_src=feel_src, ref=ref, brief=(brief + (NOPPL if people else "")) if ref else "")
+
+# Place cards per region (merged/trimmed so each region has a tight illustrated set).
+# A card with ref="" keeps its line icon: no invented art.
+PLACES = {
+ "taiwan": [
+  P("tw-north", "taiwan", "Taipei, Yilan and the north", "Taipei, Yilan and the north", "Home · 2010s", "city",
+    "Taipei and New Taipei (home) · Yangmingshan 2018 · Keelung, Jiufen 2015 · Yilan 2010, 2016 · Hsinchu 2015 · Miaoli 2018",
+    "Home before the US, with short trips up the coast to Yilan.",
+    M + "taiwan-02-yilan-beach-turtle-island.jpg", "Yilan black-sand beach facing Guishan (Turtle) Island across the Pacific",
+    feel="A short, hot, noisy little trip — only two days", feel_src="Yilan, June 2016"),
+  P("tw-mountains", "taiwan", "Mountains and the east", "Mountains and the east", "2015 – 2023", "mountain",
+    "Xueshan 2015 · Yushan main peak, Nov 2017 · Sun Moon Lake, Taichung 2017 · Taroko 2023 · Chiaming Lake, Taitung 2018",
+    "Taiwan's high peaks on foot, and the cliffs of Taroko.",
+    M + "taiwan-04-xueshan-alpine-lake.jpg", "Xueshan alpine lake with a mountain cabin reflected in still water",
+    feel="The Xueshan trip that wrecked my legs", feel_src="Xueshan, summer 2015"),
+  P("tw-south", "taiwan", "Tainan and the south", "Tainan and the south", "2015 – 2022", "city",
+    "Tainan 2015, 2017, 2018, 2021 · Kaohsiung 2015, 2017, 2018 · Kenting, Hengchun 2015, 2018",
+    "Old Tainan, Kaohsiung and the southern tip at Kenting.",
+    R + "travel-10-tainan-cheongsam.jpg", "Old Tainan gate: red-brick wall, white arch and red door couplets", people=True,
+    feel="First time in a qipao", feel_src="Tainan"),
+  P("tw-islands", "taiwan", "Outer islands", "Outer islands", "2017 – 2026", "island",
+    "Kinmen 2017 · Green Island 2021 · Orchid Island 2026",
+    "Three outer islands. Kinmen is the one I promised to go back to.",
+    M + "taiwan-05-kinmen-old-house.jpg", "Kinmen historic Western-style mansion with a red umbrella in front", people=True,
+    feel="I will definitely go back to Kinmen!", feel_src="Kinmen, 2017"),
+ ],
+ "japan-korea": [
+  P("jp-kansai", "japan", "Kyoto and Osaka", "Kyoto and Osaka", "2010, 2015", "city",
+    "Osaka and Kyoto at Christmas 2010 · Kyoto, Osaka and Wakayama for spring sakura, Apr 2015",
+    "Back to Kansai in spring 2015 for the cherry blossoms.",
+    M + "japan-04-kyoto-night-sakura.jpg", "Illuminated cherry blossoms at night in Kyoto (alt ref: japan-05 Kiyomizu-dera light-up)", people=True),
+  P("jp-hokkaido", "japan", "Hokkaido", "Hokkaido", "2017, 2018", "mountain",
+    "Cape Chikyu in Muroran 2017 · Tomakomai 2018",
+    "Northern Japan, out to the cape above the Pacific.",
+    M + "japan-01-hokkaido-cape-ocean.jpg", "Cape Chikyu lookout over the wide Pacific, Hokkaido", people=True),
+  P("jp-more", "japan", "Tokyo and Okinawa", "Tokyo and Okinawa", "2013 – 2018", "city",
+    "Tokyo family tour 2013 · Tokyo 2017 · Okinawa: Nago, Kouri Island, Yomitan, Motobu, spring 2018",
+    "Tokyo twice, and Okinawa's islands in spring 2018."),
+  P("korea", "korea", "Busan and Seoul", "Busan and Seoul", "2013 – 2018", "mountain",
+    "Busan 2013 · Seoul, Bucheon and Vivaldi Park ski resort, Dec 2016 and Jan 2018",
+    "A short Busan trip, then winter trips to Seoul with ski days.",
+    feel="A short trip to Busan", feel_src="album title, 2013"),
+ ],
+ "southeast-asia": [
+  P("hong-kong", "hong-kong", "Hong Kong", "Hong Kong", "2011, 2013, 2014", "city",
+    "The Rubber Duck in Victoria Harbour 2013 · Disneyland, Ocean Park and a cha chaan teng food crawl, Christmas 2014",
+    "Three trips; I still miss eating on its streets.",
+    M + "hongkong-03-rubber-duck-harbour.jpg", "Giant yellow Rubber Duck floating in Victoria Harbour with the skyline behind", people=True,
+    feel="Missing the days of eating my way through the streets of Hong Kong", feel_src="Mango pomelo sago post"),
+  P("thailand", "thailand", "Thailand", "Thailand", "2015, 2016", "bowl",
+    "Bangkok, Amphawa Floating Market and Silom Thai Cooking School, Nov 2015 · Koh Samui for a wedding, Apr 2016",
+    "Bangkok markets and a cooking class, then the beaches of Koh Samui.",
+    M + "thailand-01-koh-samui-beach.jpg", "Tropical beach at Ban Lamai, Koh Samui, palms and calm sea (alt ref: thailand-02 sunset shore)", people=True),
+  P("sg-my", "singapore", "Singapore and Malaysia", "Singapore and Malaysia", "2015, 2018", "city",
+    "Singapore 2015, 2018 · Putrajaya and Melaka, Aug 2018",
+    "Singapore twice, and a short trip to Putrajaya and Melaka."),
+  P("india", "india", "India", "India", "Apr and Nov 2022", "book",
+    'Bengaluru, during my PhD research on protein-enriched meals. <a href="../research-india.html">Research in India</a>',
+    "Two research trips to Bengaluru.", raw=True),
+ ],
+ "europe": [
+  P("switzerland", "switzerland", "Switzerland", "Switzerland", "Sep 2017", "mountain",
+    "Zurich, Lucerne, Jungfrau",
+    "Lakes and the Alps in September 2017.",
+    M + "switzerland-01-alps-eiger.jpg", "Bernese Oberland Alpine peaks around the Eiger under blue sky"),
+  P("united-kingdom", "united-kingdom", "United Kingdom", "United Kingdom", "Jul 2018", "city",
+    "London, and Mayfield Lavender in Surrey",
+    "A local's slow Sunday in London with an old classmate.",
+    feel="Thanks to my London friends for taking me along a locals' easy Sunday route", feel_src="London, 2018"),
+  P("iceland", "iceland", "Iceland", "Iceland", "Jun 2022", "mountain",
+    "Snorkeling in the Silfra fissure · a geothermal lagoon",
+    "My first dry-suit snorkel, in 2 °C glacier water.",
+    M + "iceland-02-silfra-snorkel.jpg", "Clear blue glacial water in the Silfra fissure between dark lava walls", people=True,
+    feel="First time in a dry suit!", feel_src="Silfra, 2022"),
+ ],
+ "north-america": [
+  P("oregon", "us-pnw", "Oregon", "Oregon", "Home · 2018 – 2023", "mountain",
+    "Corvallis, Portland, Eugene, Bend, Mt Hood, Crater Lake, the coast, Madras lavender 2021",
+    "Home for my PhD years at Oregon State.",
+    M + "usa-03-oregon-lavender-field.jpg", "Madras lavender field in rows with a snowy Cascade peak behind"),
+  P("washington", "us-pnw", "Washington", "Washington", "Home · 2023 – 2024", "city",
+    "Seattle, Bellevue, Olympic NP, Snoqualmie, Mt Baker",
+    "Home after Oregon: aurora over the city, ski days and Taiwanese boba.",
+    R + "travel-03-seattle-aurora.jpg", "Pink and green aurora over the Seattle skyline at night (alt refs: travel-04 Snoqualmie snow view)",
+    feel="First aurora in my life! A huge North American aurora outbreak!", feel_src="Seattle, May 2024"),
+  P("texas", "us-ca", "Texas", "Texas", "Home · 2025 – now", "city",
+    "Austin, San Antonio, Houston",
+    "Home now, in Austin."),
+  P("california", "us-ca", "California", "California", "2011 – 2025", "city",
+    "San Francisco, Los Angeles, San Diego, Napa, Lake Tahoe, Redwood and Lassen NP",
+    "San Francisco, Napa and the national parks up north.",
+    R + "travel-01-napa-beringer-barrel.jpg", "Napa winery: oak barrel with wine glasses before a stone wall (alt refs: food-07 Beringer cellar, fanpage travel-02 San Francisco corner)",
+    feel="The beef-rib rice-cake soup was out of this world", feel_src="San Francisco"),
+  P("hawaii", "us-hi", "Hawaii", "Hawaii", "2019, 2024", "island",
+    "Oahu and Kualoa Ranch 2019 · Big Island graduation trip 2024",
+    "Oahu in 2019, and the Big Island for my graduation trip.",
+    M + "usa-08-oahu-kualoa-ranch.jpg", "Kualoa Ranch valley with steep green ridges, Oahu (alt ref: travel-02 Kona night ocean)", people=True),
+  P("alaska", "us-pnw", "Alaska", "Alaska", "Mar 2019", "mountain",
+    "Fairbanks, Chena Hot Springs, North Pole",
+    "Fairbanks in March 2019.",
+    M + "usa-04-alaska-malamute-kennel.jpg", "Alaskan malamute kennel among snowy spruce near Fairbanks", people=True),
+  P("parks", "us-pnw", "National parks", "National parks", "2018 – 2026", "mountain",
+    "Yellowstone and Grand Teton 2021 · Grand Canyon, Antelope Canyon 2018 · The Wave 2025 · Zion, Bryce 2026 · Rocky Mountain NP 2023",
+    "Road trips through the big parks of the West.",
+    M + "usa-05-yellowstone-grand-prismatic.jpg", "Grand Prismatic Spring's rainbow rings and steam, Yellowstone (alt ref: usa-07 Grand Teton road)",
+    feel="Road trip!", feel_src="Grand Teton, 2021"),
+  P("east", "us-pnw", "Chicago to D.C.", "Chicago to D.C.", "2017 – 2026", "city",
+    "Chicago and Niagara Falls 2017 · Orlando 2025 · Washington, D.C. and Maryland 2026",
+    "City trips, from Chicago to Washington, D.C.",
+    M + "usa-01-chicago-skyline.jpg", "Downtown Chicago skyscrapers along the river"),
+  P("canada", "canada", "Canada", "Canada", "2016 – 2022", "mountain",
+    "Vancouver and Victoria 2016 · Niagara Falls 2017 · Calgary 2019 · Vancouver 2022",
+    "Vancouver, Victoria, Niagara Falls and Calgary."),
+ ],
+ "oceania": [
+  P("sydney", "australia", "Sydney", "Sydney", "New Year 2012 – 13", "city",
+    "Sydney, Brisbane, Gold Coast",
+    "New Year's Eve on the harbour, with every boat fighting for a spot.",
+    M + "australia-04-sydney-harbour-nye.jpg", "Sydney Harbour on New Year's Eve, crowded with boats, palms in front",
+    feel="Even the boats out on the water were fighting for a spot", feel_src="Sydney"),
+  P("cairns", "australia", "Cairns and Queensland", "Cairns and Queensland", "Jul – Aug 2017", "island",
+    "Cairns: river rafting, skydiving over the reef coast · a white-sand beach in Queensland",
+    "Back to Australia in 2017, up north in Queensland.",
+    M + "australia-03-whitehaven-beach.jpg", "Swirling white sand and turquoise shallows on a Queensland beach", people=True),
+  P("new-zealand", "new-zealand", "Queenstown", "Queenstown", "Mar – May 2023", "mountain",
+    "South Island: Christchurch, Queenstown, skydiving",
+    "The South Island in 2023, with a skydive.",
+    M + "newzealand-02-queenstown-lake.jpg", "Lake Wakatipu and golden tussock hills above Queenstown (alt ref: newzealand-01 hills)", people=True),
+  P("palau", "palau", "Palau", "Palau", "About 2010", "island",
+    "Lagoons and rock islands",
+    "One of my earliest trips.",
+    M + "palau-02-pier-lagoon.jpg", "Wooden pier over a Palau lagoon and rock islands (alt ref: palau-01 lagoon at dusk)", people=True,
+    feel="Jumping nonstop — Palau was unreal", feel_src="album title"),
+ ],
+}
+
+# Local taste: food from her own trip photos (not her recipes). At most 2 per region.
+def L(slug, pin, zh, en, place, year, line, ref, brief, icon="plate"):
+    return dict(slug=slug, pin=pin, zh=zh, en=en, place=place, year=year, line=line, icon=icon, ref=ref, brief=brief)
+
+LOCAL = {
+ "japan-korea": [
+  L("kyushu-eel-ekiben", "japan", "Eel ekiben", "Eel ekiben", "Northern Kyushu", "2014",
+    "Grilled eel bento on the train, from my rail and onsen trip.", M + "japan-06-kyushu-ekiben-eel.jpg",
+    "Train ekiben box with grilled eel over rice", icon="bowl"),
+  L("busan-korean-meal", "korea", "Busan set meal", "Busan set meal", "Busan", "2013",
+    "A Korean set meal with lots of banchan.", M + "korea-01-busan-korean-meal.jpg",
+    "Korean set meal with many small banchan dishes on a table"),
+ ],
+ "southeast-asia": [
+  L("bangkok-thai-dinner", "thailand", "Bangkok Thai dinner", "Bangkok Thai dinner", "Bangkok", "2015",
+    "A Thai spread with green curry and salads near the Erawan Shrine.", M + "thailand-03-bangkok-thai-dinner.jpg",
+    "Thai dinner spread: green curry, salads and rice", icon="bowl"),
+  L("hk-cha-chaan-teng", "hong-kong", "Cha chaan teng breakfast", "Cha chaan teng breakfast", "Hong Kong", "2013",
+    "A cha chaan teng breakfast with lemon tea.", M + "hongkong-01-cha-chaan-teng-breakfast.jpg",
+    "Hong Kong cha chaan teng breakfast set with a glass of lemon tea", icon="glass"),
+ ],
+ "europe": [
+  L("swiss-chocolates", "switzerland", "Swiss chocolates", "Swiss chocolates", "Zurich", "2017",
+    "Chocolates and truffles at a Zurich counter.", M + "switzerland-03-swiss-chocolates.jpg",
+    "Swiss chocolate and truffle counter, rows of pralines"),
+  L("london-tapas", "united-kingdom", "Tapas at Barrafina", "Tapas at Barrafina", "London", "2018",
+    "Spanish tapas at Barrafina, a Michelin-star find by an old classmate.", M + "uk-01-london-barrafina-collage.jpg",
+    "Spanish tapas plates on a bar counter (pick one dish from the collage)"),
+ ],
+ "north-america": [
+  L("chicago-deep-dish", "us-pnw", "Chicago deep-dish pizza", "Chicago deep-dish pizza", "Chicago", "2017",
+    "A slice of Chicago stuffed deep-dish pizza.", M + "usa-02-chicago-deep-dish.jpg",
+    "Slice of Chicago stuffed deep-dish pizza with thick tomato top", icon="pie"),
+ ],
+ "oceania": [
+  L("sydney-tiger-pie", "australia", "Tiger pie", "Tiger pie", "Sydney", "New Year 2012 – 13",
+    "A tiger pie at Harry's Café de Wheels, for a friend born in the Year of the Tiger.", M + "australia-05-sydney-tiger-pie.jpg",
+    "Harry's Café de Wheels tiger pie with mushy peas and gravy", icon="pie"),
+  L("palau-crab", "palau", "Palau crab dinner", "Palau crab dinner", "Palau", "About 2010",
+    "Mangrove crab baked in foil.", M + "palau-03-crab-dinner.jpg",
+    "Mangrove crab baked in foil on a dinner plate"),
+ ],
+}
+
+DISH_PIN = {
+    "lu-rou-fan": "taiwan", "pork-thick-soup": "taiwan", "scallion-flatbread-egg": "taiwan",
+    "taiwanese-popcorn-chicken": "taiwan", "mei-gan-kou-rou": "taiwan", "bamboo-shoot-braised-pork": "taiwan",
+    "japchae": "korea", "tteokbokki": "korea", "cucumber-kimchi": "korea", "doenjang-soup": "korea", "sakura-sushi": "japan",
+    "mango-pomelo-sago": "hong-kong", "paella": "spain", "truffle-scallop-risotto": "italy", "frittata": "italy",
+    "rose-apple-pie": "us-pnw",
+}
+STYLE = "Pen-and-wash watercolor, same series as the chef art"

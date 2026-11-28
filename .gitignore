@@ -3,3 +3,6 @@ node_modules/
 _site/
 _舊版_academicpages/
 _to_delete/
+
+__pycache__/
+*.pyc

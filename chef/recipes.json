@@ -1,0 +1,444 @@
+[
+ {
+  "slug": "lu-rou-fan",
+  "group": "tw",
+  "icon": "bowl",
+  "en": "Braised pork rice",
+  "note": "Taiwan's soul food that friends from abroad never forget, made with Costco pork belly.",
+  "source": "https://www.facebook.com/photo/?fbid=2181544702131082",
+  "status": "full",
+  "ingredients": [
+   "Pork belly",
+   "Scallions",
+   "Garlic",
+   "Rice wine",
+   "Soy sauce",
+   "White pepper",
+   "Rock sugar",
+   "Brown sugar",
+   "Fried shallots",
+   "Hard-boiled eggs",
+   "Star anise",
+   "Steamed rice"
+  ],
+  "steps": [
+   "Fry the pork belly until golden.",
+   "In a separate pot, stir-fry the scallions and garlic until fragrant, then add the cooked pork.",
+   "Add rice wine, soy sauce, white pepper, rock sugar, brown sugar, and fried shallots.",
+   "Add water to about the same height as the ingredients and bring to a boil.",
+   "Transfer to a pressure cooker and cook with the hard-boiled eggs and star anise.",
+   "Spoon over steamed rice and serve."
+  ]
+ },
+ {
+  "slug": "pork-thick-soup",
+  "group": "tw",
+  "icon": "soup",
+  "en": "Pork thick soup",
+  "note": "A Taiwanese street soup, made again at home in the US.",
+  "source": "https://www.facebook.com/photo/?fbid=2282339692051582",
+  "status": "full",
+  "ingredients": [
+   "Pork loin",
+   "Soy sauce",
+   "Rice wine",
+   "Five-spice powder",
+   "Egg",
+   "Potato starch",
+   "Shiitake mushrooms",
+   "Shredded bamboo shoots",
+   "Wood ear mushrooms",
+   "Carrot and daikon",
+   "Cabbage",
+   "Bonito flakes",
+   "Pepper",
+   "Cilantro"
+  ],
+  "steps": [
+   "Cut the pork loin into strips and marinate for 10–15 minutes with soy sauce, rice wine, five-spice powder, and egg.",
+   "Stir-fry the shiitake until fragrant, then add water and bring to a boil.",
+   "Coat the pork strips in potato starch, blanch them in the same pot, then lift out and plunge into ice water.",
+   "In the same pot, add shredded bamboo shoots, wood ear mushrooms, carrot and daikon, cabbage, and bonito flakes; season with pepper and soy sauce and simmer.",
+   "Stir in beaten egg, return the pork to the soup, and finish with cilantro."
+  ]
+ },
+ {
+  "slug": "bamboo-shoot-braised-pork",
+  "group": "tw",
+  "icon": "plate",
+  "en": "Braised pork with bamboo shoots",
+  "note": "An old-style dish for Lunar New Year, the Year of the Pig.",
+  "source": "https://www.facebook.com/photo/?fbid=2255874094698142",
+  "status": "none"
+ },
+ {
+  "slug": "mei-gan-kou-rou",
+  "group": "tw",
+  "icon": "plate",
+  "en": "Braised pork belly with pickled mustard greens",
+  "note": "A Cantonese classic from Huizhou, made with Hakka pickled mustard greens before Lunar New Year.",
+  "source": "https://www.facebook.com/photo/?fbid=2447506385534911",
+  "status": "full",
+  "ingredients": [
+   "Pickled mustard greens",
+   "Pork belly",
+   "Dark soy sauce",
+   "Chili",
+   "Minced garlic",
+   "Soy sauce",
+   "Bok choy"
+  ],
+  "steps": [
+   "Soak the pickled mustard greens in water for half a day.",
+   "Slice the pork belly, marinate in dark soy sauce for half a day, pan-fry until cooked, then arrange the slices in a large bowl.",
+   "Chop the pickled mustard greens, stir-fry with chili, minced garlic, and soy sauce until fragrant, and add to the bowl.",
+   "Steam for one hour.",
+   "Invert onto a plate and arrange blanched bok choy around it."
+  ]
+ },
+ {
+  "slug": "taiwanese-popcorn-chicken",
+  "group": "tw",
+  "icon": "pan",
+  "en": "Taiwanese popcorn chicken",
+  "note": "Made in an air fryer, with ingredients from 99 Ranch.",
+  "source": "https://www.facebook.com/photo/?fbid=2305957163023168",
+  "status": "partial",
+  "ingredients": [
+   "Squid balls",
+   "Pork blood cake",
+   "Dried tofu",
+   "Corn",
+   "Sweet potato",
+   "Cauliflower",
+   "Chicken pieces",
+   "Spray avocado oil",
+   "Taiwanese popcorn-chicken salt-and-pepper seasoning"
+  ],
+  "steps": [
+   "Spray the ingredients with avocado oil.",
+   "Cook in the air fryer in batches.",
+   "Sprinkle with Taiwanese popcorn-chicken salt-and-pepper seasoning."
+  ],
+  "tips": "She didn't write down the temperature or time."
+ },
+ {
+  "slug": "scallion-flatbread-egg",
+  "group": "tw",
+  "icon": "pie",
+  "en": "Taiwanese scallion flatbread with egg",
+  "note": "Made with Trader Joe's puff pastry, with egg and cheese in place of cream cheese.",
+  "source": "https://www.facebook.com/photo/?fbid=2176446952640857",
+  "status": "full",
+  "ingredients": [
+   "Puff pastry (Trader Joe's Puff Pastry)",
+   "Scallions",
+   "Grated cheese",
+   "Salt",
+   "Black pepper",
+   "White pepper",
+   "Egg"
+  ],
+  "steps": [
+   "Chop the scallions.",
+   "Mix the scallions, grated cheese, salt, black and white pepper, and egg until even.",
+   "Spread on the puff pastry, fold in three, then turn over.",
+   "Brush the top with beaten egg.",
+   "Bake at 400°F for 20 minutes."
+  ],
+  "tips": "Don't thaw the puff pastry for too long, or it will come out crooked and messy. If you add too much white pepper, it will taste a lot like a pepper bun.",
+  "nutrition": "To keep the calories a bit lower, I swapped the cream cheese in the original recipe for egg and grated cheese.",
+  "tag": "Lighter: egg instead of cream cheese"
+ },
+ {
+  "slug": "japchae",
+  "group": "world",
+  "cuisine": [
+   "Korea"
+  ],
+  "icon": "pan",
+  "en": "Japchae",
+  "note": "The story of the dish, plus a lighter recipe with lots of vegetables.",
+  "tag": "Low calorie · veggie-rich",
+  "source": "https://www.facebook.com/photo/?fbid=2574362246182657",
+  "status": "full",
+  "ingredients": [
+   "Sauce: 5T water, 10T soy sauce, 5T sugar, 1T minced garlic, 2T sesame oil, 1T white sesame seeds",
+   "Spinach, zucchini, onion (other vegetables as you like)",
+   "Pork or beef",
+   "Korean glass noodles or Chinese glass noodles",
+   "Oil"
+  ],
+  "steps": [
+   "Mix the sauce.",
+   "Cut the vegetables into strips.",
+   "Cut the meat into strips and marinate in 2T of the sauce for 10 minutes.",
+   "Boil the glass noodles for 7 minutes, then drain and set aside.",
+   "Heat oil in a pan, cook the meat, then add the vegetables and noodles and toss with the sauce."
+  ],
+  "nutrition": "A healthy Korean-style dish that is very low in calories and packed with vegetables."
+ },
+ {
+  "slug": "tteokbokki",
+  "group": "world",
+  "cuisine": [
+   "Korea"
+  ],
+  "icon": "bowl",
+  "en": "Tteokbokki",
+  "note": "Red and spicy, for the Friday of the first week of school.",
+  "source": "https://www.facebook.com/photo/?fbid=2292398917712326",
+  "status": "full",
+  "ingredients": [
+   "Rice cakes",
+   "Sweet potato",
+   "Onion",
+   "King oyster mushrooms",
+   "Carrot",
+   "Cabbage or napa cabbage",
+   "Sliced pork",
+   "Korean sesame oil",
+   "Soy sauce",
+   "Gochujang",
+   "Korean chili flakes",
+   "Ketchup",
+   "Scallions"
+  ],
+  "steps": [
+   "Slice the sweet potato, onion, king oyster mushrooms, carrot, and cabbage or napa cabbage.",
+   "Stir-fry the onion in Korean sesame oil until fragrant, then add the sliced pork and soy sauce.",
+   "Add the other vegetables and water, then add gochujang, chili flakes, and ketchup, and adjust the heat to taste.",
+   "Add the blanched rice cakes and simmer together.",
+   "When the vegetables are cooked through, add lengths of scallion and serve."
+  ]
+ },
+ {
+  "slug": "cucumber-kimchi",
+  "group": "world",
+  "cuisine": [
+   "Korea"
+  ],
+  "icon": "jar",
+  "en": "Cucumber kimchi",
+  "note": "Fresh, sweet, sour and a little spicy, made at the end of summer.",
+  "tag": "Probiotics",
+  "source": "https://www.facebook.com/photo/?fbid=2170856333199919",
+  "status": "full",
+  "ingredients": [
+   "Small or large cucumbers",
+   "Salt",
+   "Korean chili flakes",
+   "Sesame oil",
+   "Sugar",
+   "Scallions",
+   "Ginger",
+   "Garlic"
+  ],
+  "steps": [
+   "Deseed the cucumbers and salt them for 15 minutes.",
+   "Rinse well with water.",
+   "Mix with Korean chili flakes, sesame oil, sugar, salt, and scallion, ginger, and garlic."
+  ],
+  "nutrition": "Full of lactic acid bacteria, good for gut health."
+ },
+ {
+  "slug": "doenjang-soup",
+  "group": "world",
+  "cuisine": [
+   "Korea"
+  ],
+  "icon": "soup",
+  "en": "Doenjang soup, high-fiber version",
+  "note": "A casual “Chef Yang takes no responsibility” little recipe, ready in 30 minutes.",
+  "tag": "High fiber",
+  "source": "https://www.facebook.com/photo/?fbid=2009019872716900",
+  "status": "full",
+  "ingredients": [
+   "Sliced pork",
+   "Onion",
+   "Carrot and daikon",
+   "Korean sesame oil",
+   "Rice wine",
+   "Gochujang",
+   "Doenjang (Korean soybean paste)",
+   "Tofu",
+   "Mushrooms",
+   "Chopped scallions",
+   "Chili"
+  ],
+  "steps": [
+   "Stir-fry the sliced pork, onion, and carrot and daikon in Korean sesame oil.",
+   "Add water to cover, add a little rice wine to take away any meaty smell, and bring to a boil.",
+   "Mix gochujang and doenjang in a 1:3 ratio with a little of the hot soup.",
+   "Add the tofu, mushrooms, and the sauce.",
+   "Taste, then sprinkle with chopped scallions and chili and serve."
+  ],
+  "tips": "If you don't have Korean sesame oil, use a neutral oil and finish with a little sesame oil. If you don't have doenjang, you can use Japanese miso.",
+  "nutrition": "By my count, this bowl has as much as 2.5 servings of vegetables."
+ },
+ {
+  "slug": "sakura-sushi",
+  "group": "world",
+  "cuisine": [
+   "Japan"
+  ],
+  "icon": "sushi",
+  "en": "Sakura sushi",
+  "note": "Pink and green rice colored with spinach juice and red yeast powder.",
+  "tag": "Natural colors from spinach and red yeast",
+  "source": "https://www.facebook.com/photo/?fbid=2580856212199927",
+  "status": "partial",
+  "ingredients": [
+   "Spinach juice",
+   "Red yeast powder"
+  ],
+  "video": true
+ },
+ {
+  "slug": "truffle-scallop-risotto",
+  "group": "world",
+  "cuisine": [
+   "Italy"
+  ],
+  "icon": "plate",
+  "en": "Baked zucchini + truffle risotto with scallops",
+  "note": "Made with fresh Oregon black truffle.",
+  "source": "https://www.facebook.com/photo/?fbid=2592662514352630",
+  "status": "full",
+  "ingredients": [
+   "Risotto: garlic, mushrooms, onion, butter, rice, chicken stock, cream, salt, black pepper, black truffle (or truffle paste), scallops",
+   "Baked zucchini: tomato, yellow zucchini, green zucchini, salt, pepper, Italian seasoning, olive oil"
+  ],
+  "steps": [
+   "Risotto: mince the garlic, mushrooms, and onion, and sauté in butter until fragrant.",
+   "Add the rice and stir, then add the chicken stock a little at a time and cook until the rice is tender.",
+   "Stir in the cream, season with salt, black pepper, and truffle (or truffle paste), and plate.",
+   "In a separate pan, sear scallops, mushroom slices, or other seafood and place on the risotto.",
+   "Baked zucchini: slice the tomato and the yellow and green zucchini into a baking dish, and sprinkle with salt, pepper, Italian seasoning, and olive oil.",
+   "Bake at 200°C for 15–20 minutes."
+  ],
+  "tips": "If you can't find fresh truffle, you can use truffle paste instead."
+ },
+ {
+  "slug": "frittata",
+  "group": "world",
+  "cuisine": [
+   "Italy"
+  ],
+  "icon": "pan",
+  "en": "Frittata",
+  "note": "A healthy, lazy week of breakfasts.",
+  "tag": "Healthy breakfast",
+  "source": "https://www.facebook.com/photo/?fbid=2169163673369185",
+  "status": "full",
+  "ingredients": [
+   "Eggs",
+   "Milk",
+   "Leftover vegetables from the fridge",
+   "Grated cheese"
+  ],
+  "steps": [
+   "Beat the eggs with the milk.",
+   "Add the leftover vegetables from the fridge (you can sauté them first).",
+   "Sprinkle with grated cheese.",
+   "Bake at about 220–250°F for 30 minutes."
+  ],
+  "tips": "Make a week's worth at once. In the morning it's easy to tuck into toast or eat on its own.",
+  "nutrition": "A tasty, healthy lazy breakfast."
+ },
+ {
+  "slug": "paella",
+  "group": "world",
+  "cuisine": [
+   "Spain"
+  ],
+  "icon": "pan",
+  "en": "Paella",
+  "note": "Seafood rice with saffron, from the Mediterranean diet.",
+  "tag": "Mediterranean diet",
+  "source": "https://www.facebook.com/photo/?fbid=2666499343635613",
+  "status": "full",
+  "ingredients": [
+   "Chicken",
+   "Shrimp",
+   "Scallops",
+   "Minced garlic",
+   "Olive oil",
+   "White wine",
+   "Red onion",
+   "Green and red peppers",
+   "Italian herbs",
+   "Saffron",
+   "Rice",
+   "Stock",
+   "Lemon",
+   "Parsley or basil"
+  ],
+  "steps": [
+   "Sauté the chicken, shrimp, and scallops with minced garlic in olive oil, splash in a little white wine, cook through, and set aside.",
+   "Sauté the red onion, green and red peppers, and Italian herbs.",
+   "Soak the saffron in water, add it to the rice, and stir to combine.",
+   "Add the stock a little at a time and simmer, covered, for 10 minutes.",
+   "Arrange the seafood on top, add more stock, and simmer until cooked.",
+   "Finish with lemon and parsley or basil."
+  ],
+  "tips": "You can swap the seafood for mussels or salmon. If you don't have saffron, use turmeric; if you don't have red onion, use a regular onion; and you can change the vegetables as you like. Lemon is a must.",
+  "nutrition": "Research suggests saffron may have antidepressant and blood-lipid effects, but people who are pregnant, have low blood pressure, or have cardiovascular or psychiatric conditions should avoid high-dose tablets (for anything medical, please consult a doctor or dietitian)."
+ },
+ {
+  "slug": "mango-pomelo-sago",
+  "group": "world",
+  "cuisine": [
+   "Hong Kong"
+  ],
+  "icon": "glass",
+  "en": "Mango pomelo sago",
+  "note": "A classic Hong Kong dessert, for when I miss Hong Kong street food.",
+  "tag": "Vitamin C",
+  "source": "https://www.facebook.com/photo/?fbid=2665554713730076",
+  "status": "full",
+  "ingredients": [
+   "1 cup sago (tapioca pearls)",
+   "Sugar and water (1:3)",
+   "2 mangoes",
+   "1 pomelo",
+   "200 cc milk",
+   "100 cc coconut milk"
+  ],
+  "steps": [
+   "Heat the sugar and water at a 1:3 ratio until the sugar dissolves.",
+   "Soak the sago in cold water for 10 minutes, boil over low heat for 10 minutes, turn off the heat and let stand, covered, for 5 minutes, then soak in cold water to cool.",
+   "Dice the mango and blend half of it into a puree; pull the pomelo flesh into fine strands.",
+   "Mix the sugar syrup, sago, mango puree, mango dice, pomelo, milk, and coconut milk.",
+   "Chill in the fridge, then it's ready to eat."
+  ],
+  "tips": "The proportions are flexible. If the mango is too tart, you can add condensed milk. If you don't have pomelo, you can use grapefruit.",
+  "nutrition": "This dessert is off the charts in vitamin C. If you want a lighter version, you can use a sugar substitute or the fruit's own sweetness."
+ },
+ {
+  "slug": "rose-apple-pie",
+  "group": "world",
+  "cuisine": [
+   "Autumn table"
+  ],
+  "icon": "pie",
+  "en": "Rose apple pie",
+  "note": "An autumn feast, with apples from my professor's tree.",
+  "source": "https://www.facebook.com/photo/?fbid=2201547130130839",
+  "status": "full",
+  "ingredients": [
+   "Apples",
+   "Sugar",
+   "Lemon juice",
+   "Pastry",
+   "Powdered sugar"
+  ],
+  "steps": [
+   "Slice the apples.",
+   "Cook the apple slices with sugar and lemon juice, then let them cool.",
+   "Roll the apple slices up in the pastry.",
+   "Bake at 200°C for 30 minutes.",
+   "Dust with powdered sugar."
+  ]
+ }
+]
