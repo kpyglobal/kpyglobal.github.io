@@ -8,10 +8,14 @@
 <meta name="description" content="Education, experience, skills, credentials, and publications of Kristen Pin-Chun Yang.">
 <meta name="theme-color" content="#F7F7F6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="preload" href="styles.css" as="style">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}]}
+</script>
 </head>
 <body class="page-about">
 <a class="skip" href="#main">Skip to content</a>
@@ -282,5 +286,6 @@
   </div>
 </footer>
 
+<script src="js/nav.js" defer></script>
 </body>
 </html>

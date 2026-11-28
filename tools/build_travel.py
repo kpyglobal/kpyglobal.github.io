@@ -222,10 +222,14 @@ def page(pre, title, desc, body_class, main, scripts):
 <meta name="theme-color" content="#F7F7F6">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="preload" href="{pre}styles.css" as="style">
+<link rel="preload" href="{pre}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{pre}fonts/fonts.css">
 <link rel="stylesheet" href="{pre}styles.css">
+<script type="speculationrules">
+{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"*.pdf"}}}}]}},"eagerness":"moderate"}}],"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"*.pdf"}}}}]}},"eagerness":"moderate"}}]}}
+</script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -260,10 +264,12 @@ def preview_src(r, pre):
     kind = r.get("preview_kind", "chef")
     return f'{pre}images/{kind}/{kind}_{r["preview"]}.webp'
 
-def vt_img(r, pre, cls):
+def vt_img(r, pre, cls, eager=False):
     """Static preview image with a view-transition name shared by card, hero and pager thumbnail."""
+    pri = ' fetchpriority="high"' if eager else ""
+    lazy = "" if eager else ' loading="lazy"'
     return (f'<span class="{cls} has-img vt-art" style="view-transition-name: art-{r["slug"]}">'
-            f'<img src="{preview_src(r, pre)}" alt="" width="800" height="800" decoding="async"></span>')
+            f'<img src="{preview_src(r, pre)}" alt="" width="800" height="800" decoding="async"{lazy}{pri}></span>')
 
 def pager_link(r, pre, label, side):
     art_html = vt_img(r, pre, "pn-art")
@@ -423,7 +429,7 @@ def subpage(i, r):
     <div class="journal">
       <div class="journal-main">
         <section class="journal-hero">
-          {vt_img(r, pre, "hero-art")}
+          {vt_img(r, pre, "hero-art", True)}
           <h1>{e(r["en"])}</h1>
           <p class="lede">{e(r["overview"])}</p>
         </section>
@@ -472,7 +478,7 @@ def subpage(i, r):
     </dialog>
 '''
     return page(pre, f'{r["en"]} · Travel &amp; Chef', r["overview"], "page-travel page-journal", main,
-                f'<script src="{pre}js/globe.js" defer></script>\n<script src="{pre}js/travel.js" defer></script>')
+                f'<script src="{pre}js/nav.js" defer></script>\n<script src="{pre}js/globe.js" defer></script>\n<script src="{pre}js/travel.js" defer></script>')
 
 def mainpage():
     allv = " ".join(r["visited"] for r in REGIONS)
@@ -523,7 +529,7 @@ def mainpage():
     </section>
 '''
     return page("", "Travel &amp; Chef", "Travel and kitchen: see the world through nutrition.", "page-travel page-tc", main,
-                '<script src="js/globe.js" defer></script>\n<script src="js/travel.js" defer></script>')
+                '<script src="js/nav.js" defer></script>\n<script src="js/globe.js" defer></script>\n<script src="js/travel.js" defer></script>')
 
 def manifest():
     """One row per card that gets art. Cards without a real photo keep their icon and get no row."""

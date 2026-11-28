@@ -4,8 +4,10 @@
   var root = document.documentElement;
   root.classList.add("js-travel");
 
-  /* 1. Swap an icon for its watercolor (data-img) when the file exists. */
-  Array.prototype.forEach.call(document.querySelectorAll("[data-img]"), function (box) {
+  /* 1. Swap an icon for its watercolor (data-img) when the card is near the screen. */
+  function loadArt(box) {
+    if (box.getAttribute("data-img-on")) return;
+    box.setAttribute("data-img-on", "1");
     var img = new Image();
     img.alt = "";
     img.decoding = "async";
@@ -15,7 +17,20 @@
       box.classList.add("has-img");
     };
     img.src = box.getAttribute("data-img");
-  });
+  }
+  var artBoxes = document.querySelectorAll("[data-img]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        loadArt(en.target);
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "200px" });
+    Array.prototype.forEach.call(artBoxes, function (box) { io.observe(box); });
+  } else {
+    Array.prototype.forEach.call(artBoxes, loadArt);
+  }
 
   /* 2. Flip cards. Turning a card also turns the globe to its place. */
   var globe = document.querySelector("[data-globe]");

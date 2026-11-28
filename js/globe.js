@@ -11,15 +11,24 @@
   var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
   var GRATICULE = makeGraticule(30, 5);
 
+  var LANDS_KEY = "globe-countries-v1";
   var landsPromise;
 
   function loadLands() {
-    if (!landsPromise) {
-      landsPromise = fetch(DATA_URL).then(function (r) {
+    if (landsPromise) return landsPromise;
+    landsPromise = (function () {
+      try {
+        var cached = sessionStorage.getItem(LANDS_KEY);
+        if (cached) return Promise.resolve(JSON.parse(cached));
+      } catch (err) {}
+      return fetch(DATA_URL).then(function (r) {
         if (!r.ok) throw new Error("map data");
         return r.json();
-      }).then(decodeLands);
-    }
+      }).then(function (data) {
+        try { sessionStorage.setItem(LANDS_KEY, JSON.stringify(data)); } catch (err) {}
+        return data;
+      });
+    })().then(decodeLands);
     return landsPromise;
   }
 
@@ -265,7 +274,7 @@
 
     var isHorizon = block.getAttribute("data-layout") === "horizon";
     var duration = parseFloat(block.getAttribute("data-duration"));
-    if (!duration) duration = isHorizon ? 1400 : 700;
+    if (!duration) duration = 250;
     var navigate = isHorizon || block.hasAttribute("data-navigate");
     var places = parsePlaces(nav);
     var homeLon = parseFloat(block.getAttribute("data-lon")) || 0;
@@ -383,6 +392,10 @@
       var w = canvas.width;
       var h = canvas.height;
       if (!w) return;
+      if (!draw.marked) {
+        draw.marked = true;
+        try { performance.mark("globe-draw"); } catch (err) {}
+      }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, w, h);
       var m = metrics();
@@ -573,12 +586,6 @@
         return;
       }
       ui.classList.toggle("is-away", !show);
-      if (show && spinIn) {
-        var destLon = rotLon;
-        rotLon = destLon - 18;
-        draw();
-        rotateTo(destLon, rotLat, false, null, 800);
-      }
     }
 
     function onScroll() {
@@ -606,7 +613,7 @@
       window.location.href = href;
     }
 
-    /* Turn first, light the country, pause a beat, then scroll or navigate. */
+    /* One short turn, highlight, and navigate or scroll start together. */
     function selectPlace(id, instant, quiet) {
       var place = null;
       for (var i = 0; i < places.length; i++) {
@@ -624,28 +631,10 @@
       var dest = aim(place.lon, place.lat);
       var instantly = instant || REDUCE.matches;
       var silent = quiet || instant;
-      var arrive = function () {
-        selected = place;
-        draw();
-        var go = function () {
-          lockDock = false;
-          if (!silent) goTo(place);
-        };
-        if (instantly || silent) go();
-        else setTimeout(go, 320);
-      };
-      if (isHorizon && !dockVisible) {
-        lockDock = true;
-        setDockVisible(true, false);
-      }
-      if (instantly) {
-        selected = place;
-        rotateTo(dest.lon, dest.lat, true, arrive, duration);
-        return;
-      }
-      selected = null;
-      lockDock = !silent;
-      rotateTo(dest.lon, dest.lat, false, arrive, duration);
+      if (isHorizon && !dockVisible) setDockVisible(true, false);
+      selected = place;
+      rotateTo(dest.lon, dest.lat, instantly, null, duration);
+      if (!silent) goTo(place);
     }
 
     /* Other scripts can turn the globe: block.dispatchEvent(new CustomEvent("globe-select", { detail: id })) */
@@ -741,18 +730,22 @@
       rotLon = from;
       var here = block.getAttribute("data-current");
       if (here) selectPlace(here, false, true);
-      else rotateTo(homeLon, homeLat, false, null, 900);
+      else rotateTo(homeLon, homeLat, false, null, duration);
     }
 
     var hash = (location.hash || "").replace(/^#/, "");
     if (hash) selectPlace(hash, true);
   }
 
+  loadLands(); /* start the fetch, or read the session cache, right away */
+
   function start() {
     var blocks = document.querySelectorAll("[data-globe]");
     if (!blocks.length) return;
     loadLands().then(function (lands) {
-      for (var i = 0; i < blocks.length; i++) init(blocks[i], lands);
+      requestAnimationFrame(function () {
+        for (var i = 0; i < blocks.length; i++) init(blocks[i], lands);
+      });
     }).catch(function () {
       /* Keep the static map. */
     });
