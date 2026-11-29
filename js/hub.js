@@ -19,10 +19,11 @@
   var ids = buttons.map(function (btn) { return btn.getAttribute("data-place"); });
   var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
   var CAN_HOVER = window.matchMedia("(hover: hover) and (pointer: fine)");
-  var NO_HOVER = window.matchMedia("(hover: none)");
+  var COARSE = window.matchMedia("(hover: none), (pointer: coarse)");
   var IDLE_MS = 5500;
   var RESUME_MS = 3000;
   var HOVER_MS = 250;
+  var TAP_GAP = 800;
   var index = 0;
   var paused = false;
   var pointerOn = false;
@@ -30,7 +31,10 @@
   var shown = null;
   /* After a touch preview, stay on that place; do not resume the idle tour. */
   var lockIdle = false;
+  /* Place armed by a completed earlier tap, not by hover, focus, idle, or restore. */
   var armed = null;
+  var armedAt = 0;
+  var lastTouchAt = 0;
   var storeKey = document.body.classList.contains("page-travel")
     ? "hub-place:travel"
     : "hub-place:research";
@@ -128,22 +132,44 @@
     return !!(to && (to.closest && (to.closest(".hub-btn[data-place]") || to.closest(".hub-card-slot"))));
   }
 
-  /* A compatibility mouse click often follows a touch. Remember the pointer type. */
-  var pointerIsTouch = false;
-  document.addEventListener("pointerdown", function (e) {
-    pointerIsTouch = e.pointerType === "touch";
-  }, true);
+  function noteTouch() {
+    lastTouchAt = Date.now();
+  }
 
-  /* Touch, or a coarse device with no hover. Keyboard clicks (detail 0) stay direct. */
+  document.addEventListener("touchstart", noteTouch, { capture: true, passive: true });
+  document.addEventListener("pointerdown", function (e) {
+    if (!e.pointerType || e.pointerType === "touch") noteTouch();
+  }, { capture: true, passive: true });
+
+  function recentlyTouched() {
+    return Date.now() - lastTouchAt < TAP_GAP;
+  }
+
+  /* Coarse/no-hover devices, or a real finger tap in the last 800ms.
+     Do not trust click.pointerType: iOS often reports "" or "mouse". */
   function isTouchTap(e) {
-    if (e.pointerType === "touch" || pointerIsTouch) return true;
-    if (e.detail === 0) return false;
-    return NO_HOVER.matches;
+    if (e.pointerType === "touch" || recentlyTouched()) return true;
+    if (COARSE.matches) return true;
+    return false;
+  }
+
+  /* Only a prior, separate tap arms a place. Idle, hover, focus, and
+     same-gesture mouseenter/click must not count as that first tap. */
+  function isSecondTap(id) {
+    return armed === id && armedAt && (Date.now() - armedAt) >= TAP_GAP;
+  }
+
+  function arm(id) {
+    armed = id;
+    armedAt = Date.now();
+    lockIdle = true;
+    pauseOn(id);
+    markSelected(id);
   }
 
   buttons.forEach(function (btn) {
     var id = btn.getAttribute("data-place");
-    if (CAN_HOVER.matches) {
+    if (CAN_HOVER.matches && !COARSE.matches) {
       btn.addEventListener("pointerenter", function () {
         pointerOn = true;
         pauseOn(id);
@@ -158,20 +184,22 @@
     btn.addEventListener("blur", function () {
       setTimeout(resume, 0);
     });
-    /* Stop the globe script from navigating on the first tap (it listens on the nav). */
-    btn.addEventListener("click", function (e) {
-      if (!isTouchTap(e)) return;
-      if (armed === id) return;
-      e.preventDefault();
-      e.stopPropagation();
-      armed = id;
-      lockIdle = true;
-      pauseOn(id);
-      markSelected(id);
-    });
   });
 
-  if (slot && CAN_HOVER.matches) {
+  /* Capture: stop the <a> default and globe.js navigation on the first tap,
+     including a same-gesture compatibility click that follows it. */
+  block.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".hub-btn[data-place]");
+    if (!btn || !block.contains(btn) || btn.classList.contains("hub-btn--recipes")) return;
+    if (!isTouchTap(e)) return;
+    var id = btn.getAttribute("data-place");
+    if (isSecondTap(id)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    arm(id);
+  }, true);
+
+  if (slot && CAN_HOVER.matches && !COARSE.matches) {
     slot.addEventListener("pointerenter", function () {
       pointerOn = true;
       if (shown) pauseOn(shown);
@@ -192,6 +220,7 @@
     pointerOn = false;
     lockIdle = false;
     armed = null;
+    armedAt = 0;
     markSelected(null);
     block.classList.remove("is-hub-hover");
     scheduleNext();
