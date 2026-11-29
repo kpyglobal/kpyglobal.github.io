@@ -407,11 +407,7 @@ def subpage(i, r):
     recipes = "\n".join(x for x in (recipe_article(d) for d in dishes) if x)
     prev_r = REGIONS[i - 1]; next_r = REGIONS[(i + 1) % len(REGIONS)]
     main = f'''
-    <p class="hub-back"><a href="../travel.html" data-hub-place="{r["slug"]}">← Travel &amp; Chef</a></p>
-    <nav class="crumb" aria-label="Breadcrumb"><ol>
-      <li><a href="../travel.html" data-hub-place="{r["slug"]}">Travel &amp; Chef</a></li>
-      <li aria-current="page">{e(r["en"])}</li>
-    </ol></nav>
+    <p class="hub-back"><a href="../travel.html" data-hub-place="{r["slug"]}">← Travel &amp; Chef</a><span class="hub-here">{e(r["en"])}</span></p>
     <div class="journal">
       <div class="journal-main">
         <section class="journal-hero">
@@ -624,11 +620,7 @@ def recipes_page():
             if art:
                 articles.append(art)
     main = (
-        '\n    <p class="hub-back"><a href="../travel.html">← Travel &amp; Chef</a></p>\n'
-        '    <nav class="crumb" aria-label="Breadcrumb"><ol>\n'
-        '      <li><a href="../travel.html">Travel &amp; Chef</a></li>\n'
-        '      <li aria-current="page">Recipes</li>\n'
-        '    </ol></nav>\n'
+        '\n    <p class="hub-back"><a href="../travel.html">← Travel &amp; Chef</a><span class="hub-here">Recipes</span></p>\n'
         '    <section class="recipe-index">\n'
         '      <p class="kicker">Travel &amp; Chef</p>\n'
         '      <h1>Recipes</h1>\n'

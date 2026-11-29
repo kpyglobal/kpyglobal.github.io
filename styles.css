@@ -1243,6 +1243,7 @@ details.more summary:hover { color: var(--ink); }
 .motif-book { width: 180px; height: 160px; left: -40px; top: 42%; }
 .motif-book-2 { width: 140px; height: 130px; right: -30px; bottom: 12%; }
 .motif-globe { width: 360px; height: 360px; top: -100px; right: -180px; }
+.page-journal .motif-globe { display: none; }
 .motif-flask { width: 120px; height: 190px; left: -30px; top: 40%; }
 .motif-scope { width: 160px; height: 220px; right: -40px; bottom: 8%; }
 .motif-note { width: 140px; height: 160px; left: 6%; bottom: -30px; }
@@ -1688,8 +1689,8 @@ details.more summary:hover { color: var(--ink); }
     top: auto;
     right: auto;
     bottom: auto;
-    width: min(240px, 72vw);
-    margin: 8px auto 20px;
+    width: min(216px, 68vw);
+    margin: 8px auto 10px;
     padding: 0;
     z-index: auto;
   }
@@ -2191,9 +2192,13 @@ details.more summary:hover { color: var(--ink); }
 }
 
 
-/* Top Back control on subpages and Recipes (not sticky) */
+/* Top Back control on subpages and Recipes (not sticky). Current place sits on the same line. */
 .hub-back {
-  margin: 20px 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em 0.9em;
+  margin: 20px 0 8px;
   font-size: 1.02rem;
   font-weight: 600;
 }
@@ -2202,33 +2207,52 @@ details.more summary:hover { color: var(--ink); }
   text-decoration: none;
 }
 .hub-back a:hover, .hub-back a:focus-visible { text-decoration: underline; }
-.page-journal .crumb { margin: 0 0 8px; }
+.hub-here {
+  color: var(--grey);
+  font-weight: 500;
+}
 
-/* Labeled sibling list under the mini globe */
+/* Sibling place chips under the mini globe */
 .globe-siblings {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   justify-content: center;
-  gap: 2px 0;
+  align-items: center;
+  gap: 6px 8px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.88rem;
+}
+.globe-siblings li { display: flex; }
+.globe-siblings a,
+.globe-siblings [aria-current="page"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
   font-weight: 600;
-  text-align: center;
-  line-height: 1.45;
+  line-height: 1.2;
+  white-space: nowrap;
 }
-.globe-siblings li { display: inline; }
-.globe-siblings li + li::before {
-  content: "·";
-  margin: 0 0.45em;
-  color: var(--grey);
-  font-weight: 400;
+.page-research .globe-siblings a,
+.page-travel .globe-siblings a { color: var(--ink); }
+.globe-siblings a:hover,
+.globe-siblings a:focus-visible {
+  border-color: var(--page-dark);
 }
-.globe-siblings a { color: var(--page-dark); text-decoration: none; }
-.globe-siblings a:hover, .globe-siblings a:focus-visible { text-decoration: underline; }
-.globe-siblings [aria-current="page"] { color: var(--ink); }
+.globe-siblings [aria-current="page"],
+.page-research .globe-siblings [aria-current="page"],
+.page-travel .globe-siblings [aria-current="page"] {
+  background: var(--page-dark);
+  border-color: var(--page-dark);
+  color: #fff;
+}
 
 /* Flat deck cards (no flip): main facts are visible */
 .deck-card {
