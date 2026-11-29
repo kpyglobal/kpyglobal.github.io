@@ -1,0 +1,211 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/SourceSerif4-600.ttf") format("truetype");
+  font-weight: 400 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/SourceSerif4-700.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Italic-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+@page {
+  size: letter;
+  margin: 0.65in 0.7in 0.7in;
+  @bottom-center {
+    content: counter(page);
+    font-family: Inter, sans-serif;
+    font-size: 8.5pt;
+    color: #6F6B66;
+  }
+}
+
+html {
+  font-family: Inter, sans-serif;
+  font-size: 9.3pt;
+  line-height: 1.38;
+  color: #1A1917;
+}
+
+.header {
+  text-align: center;
+  margin: 0 0 12pt;
+  padding-bottom: 10pt;
+  border-bottom: 2.5pt solid #D37F36;
+}
+.header h1 {
+  font-family: "Source Serif 4", serif;
+  font-weight: 600;
+  font-size: 18pt;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 6pt;
+}
+.header p { margin: 0 0 2pt; }
+.header br { display: block; }
+
+h2 {
+  font-family: "Source Serif 4", serif;
+  font-weight: 600;
+  font-size: 11.4pt;
+  letter-spacing: -0.01em;
+  color: #1A1917;
+  border-bottom: 0.7pt solid #D37F36;
+  padding: 0 0 2pt;
+  margin: 13pt 0 7pt;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: 9.5pt;
+  margin: 9pt 0 5pt;
+  page-break-after: avoid;
+}
+
+h4, h5 {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: 9.2pt;
+  font-style: italic;
+  margin: 7pt 0 3pt;
+  page-break-after: avoid;
+}
+
+p { margin: 0 0 5.5pt; }
+
+ul {
+  margin: 1pt 0 8pt;
+  padding: 0 0 0 1.15em;
+}
+li {
+  margin: 0 0 2.4pt;
+  page-break-inside: avoid;
+}
+
+a {
+  color: #1A1917;
+  text-decoration: none;
+}
+
+strong { font-weight: 600; }
+em, i { font-style: italic; }
+
+h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
+
+.header .doc-label {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: 8pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6F6B66;
+  margin: 0 0 6pt;
+}
+.header .updated {
+  font-size: 8.5pt;
+  color: #6F6B66;
+  margin-top: 4pt;
+}
+
+ol.pubs {
+  margin: 2pt 0 10pt;
+  padding: 0 0 0 1.45em;
+}
+ol.pubs li {
+  margin: 0 0 7pt;
+  padding-left: 0.25em;
+  page-break-inside: avoid;
+}
+ol.pubs .a,
+ol.pubs .t,
+ol.pubs .v {
+  display: block;
+}
+ol.pubs .t { font-weight: 500; }
+p.note {
+  font-size: 8.5pt;
+  color: #6F6B66;
+  margin: 0 0 6pt;
+}
+
+
+/* Tighter typography for the 2–3 page resume only. The academic CV is unchanged. */
+@page resume-page {
+  size: letter;
+  margin: 0.52in 0.58in 0.55in;
+  @bottom-center {
+    content: counter(page);
+    font-family: Inter, sans-serif;
+    font-size: 8pt;
+    color: #6F6B66;
+  }
+}
+body.resume { page: resume-page; font-size: 8.6pt; line-height: 1.31; }
+body.resume .header {
+  margin: 0 0 9pt;
+  padding-bottom: 7pt;
+}
+body.resume .header h1 { font-size: 16pt; margin: 0 0 3.5pt; }
+body.resume .header p { margin: 0 0 1.5pt; }
+body.resume .header .doc-label { font-size: 7.8pt; margin: 0 0 4.5pt; letter-spacing: 0.08em; }
+body.resume .header .updated { font-size: 7.8pt; margin-top: 2.5pt; }
+body.resume h2 {
+  font-size: 10pt;
+  margin: 11pt 0 5pt;
+  padding: 0 0 2pt;
+}
+body.resume h3, body.resume h4 {
+  font-size: 8.6pt;
+  margin: 6pt 0 2.5pt;
+}
+body.resume p { margin: 0 0 4pt; }
+body.resume ul { margin: 0 0 5.5pt; }
+body.resume li { margin: 0 0 1.6pt; page-break-inside: avoid; }
+body.resume h2, body.resume h3, body.resume h4 { page-break-after: avoid; }
+body.resume p { page-break-inside: avoid; }
+body.resume ul { page-break-before: avoid; }
+
+
+/* Academic CV: one-line appointments/education and compact skill groups */
+body.academic p.oneline {
+  margin: 0 0 2.6pt;
+  padding: 0;
+  page-break-inside: avoid;
+}
+body.academic p.proposal {
+  font-size: 8pt;
+  font-style: italic;
+  color: #6F6B66;
+  margin: -1pt 0 7pt 0;
+}
+body.academic p.skill-line {
+  margin: 0 0 5pt;
+}
+body.academic h3 {
+  margin: 8pt 0 3pt;
+}
+body.academic p.meta {
+  font-size: 8.5pt;
+  color: #6F6B66;
+  margin: 0 0 3pt;
+}
+body.academic ul.courses,
+body.academic ul.teaching-notes {
+  margin: 1pt 0 8pt;
+}

@@ -3,111 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kristen Pin-Chun Yang, Ph.D.</title>
-<meta name="description" content="Nutrition and global health researcher. Community-based nutrition research across India, Taiwan, the Pacific, and the United States; Course Builder for Nutrition at UT Austin.">
-<meta name="theme-color" content="#f4f0e8">
-<meta property="og:title" content="Kristen Pin-Chun Yang, Ph.D.">
-<meta property="og:description" content="Nutrition and global health researcher. Community-based nutrition research across India, Taiwan, the Pacific, and the United States; Course Builder for Nutrition at UT Austin.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://kristenyang.com/images/profile.jpg">
+<meta name="robots" content="noindex, nofollow">
+<title>Kristen Pin-Chun Yang</title>
+<meta name="description" content="Nutrition and global health researcher. Community-based nutrition research across India, Taiwan, and the United States; Course Builder for Nutrition at UT Austin.">
+<meta name="theme-color" content="#F7F7F6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="styles.css" as="style">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}]}
+</script>
+<script src="js/vt.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ Header and navigation (same on every page; edit all 6 when changing) ============ -->
-<header class="site-header"><div class="header-in">
-  <a class="brand" href="index.html"><b>Kristen Pin-Chun Yang</b><span>Nutrition and global health researcher</span></a>
-  <nav class="nav" aria-label="Main"><a href="index.html" class=on>Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><a href="cv.html">CV</a></nav>
-</div></header>
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="index.html">
+      Kristen Yang
+      <svg class="brand-swoosh" viewBox="0 0 140 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M2 6.5c18-3.5 36 3 54 1 20-2.2 40-3.8 62 1.2 8 1.8 16 1 22 .2"/>
+      </svg>
+    </a>
 
-<!-- ============ This page's content ============ -->
+    <input type="checkbox" id="nav-on" class="nav-on" tabindex="-1">
+    <label for="nav-on" class="nav-toggle">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </label>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="research.html">Research &amp; Education</a>
+      <a href="travel.html">Travel &amp; Chef</a>
+    </nav>
+  </div>
+</header>
+
 <main id="main">
+  <div class="bg-art" aria-hidden="true">
+    <!-- Large faint line-art. Ink at ~8% via CSS. May bleed off the edges. -->
+    <svg class="bg-globe" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120 20c54 1 99 46 100 100 1 55-44 99-100 100-55 1-100-44-100-100 0-55 46-101 100-100z"/>
+      <ellipse cx="120" cy="122" rx="99" ry="32"/>
+      <path d="M120 20c32 32 32 168 0 200"/>
+      <path d="M120 20c-32 32-32 168 0 200"/>
+      <path d="M58 48c28 30 30 118 2 148"/>
+      <path d="M182 48c-28 30-30 118-2 148"/>
+      <path d="M38 80c28-18 126-18 164 0"/>
+      <path d="M38 160c28 18 126 18 164 0"/>
+    </svg>
+    <svg class="bg-plane" viewBox="0 0 300 130" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 108c40-48 110-78 200-70 30 2.5 62 14 86 28" stroke-dasharray="3 9"/>
+      <path d="M70 72c18-8 70-14 118-6 22 3.5 36 8 28 14-14 9-70 14-118 8-12-1.5-28-6-28-16z"/>
+      <path d="M70 74c-16-1-28 4-36 12"/>
+      <path d="M108 66l-8-28 48 6-8 24"/>
+      <path d="M186 70l22-24 12 2-16 26"/>
+      <path d="M188 76l22 18 10-1-18-22"/>
+      <path d="M96 68c8-5 22-6 32-2"/>
+    </svg>
+    <svg class="bg-compass" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 12c44 1 77 35 78 78 1 44-34 77-78 78-44 1-77-35-78-78 0-44 35-79 78-78z"/>
+      <path d="M90 28c34 1 60 27 61 61 1 34-26 60-61 61-34 1-60-27-61-61 0-34 27-62 61-61z"/>
+      <path d="M90 18v10"/>
+      <path d="M90 152v10"/>
+      <path d="M18 90h10"/>
+      <path d="M152 90h10"/>
+      <path d="M37 37l7 7"/>
+      <path d="M136 136l7 7"/>
+      <path d="M37 143l7-7"/>
+      <path d="M136 44l7-7"/>
+      <path d="M90 42l10 48-10 8-10-8z"/>
+      <path d="M90 138l10-48-10-8-10 8z"/>
+      <path d="M86 22h8l-2 8h-4z" fill="currentColor" stroke="none"/>
+    </svg>
+    <svg class="bg-flask" viewBox="0 0 120 190" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 14h32"/>
+      <path d="M48 14v40"/>
+      <path d="M72 14v40"/>
+      <path d="M48 54L20 148c-3 12 6 22 22 22h36c16 0 25-10 22-22L72 54"/>
+      <path d="M26 126c16-8 52 8 68-6"/>
+      <circle cx="50" cy="142" r="4.5"/>
+      <circle cx="70" cy="150" r="3"/>
+      <circle cx="58" cy="156" r="2.2"/>
+    </svg>
+    <svg class="bg-whisk" viewBox="0 0 90 230" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M45 222v-98"/>
+      <path d="M36 222h18"/>
+      <path d="M38 128h14"/>
+      <path d="M45 128C12 86 12 32 45 18c33 14 33 68 0 110z"/>
+      <path d="M45 128C20 94 20 42 45 28c25 14 25 66 0 100z"/>
+      <path d="M45 128C28 98 26 52 45 38c19 14 17 60 0 90z"/>
+    </svg>
+    <svg class="bg-pot" viewBox="0 0 190 170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M38 78c-2 56 8 78 57 80 50-2 60-24 58-80"/>
+      <path d="M36 78c28-14 90-14 118 0"/>
+      <path d="M42 86c24-10 82-10 106 0"/>
+      <path d="M38 88c-22 0-26 30 0 30"/>
+      <path d="M152 88c22 0 26 30 0 30"/>
+      <path d="M48 76c8-30 86-30 94 0"/>
+      <circle cx="95" cy="46" r="6"/>
+      <path d="M74 38c-2-14 8-16 5-28"/>
+      <path d="M95 34c1-14-6-16-2-26"/>
+      <path d="M114 38c3-12-5-16 0-26"/>
+    </svg>
+    <svg class="bg-scope" viewBox="0 0 160 230" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 214h112c8 0 10-12-2-12H26c-10 0-12 12-4 12z"/>
+      <path d="M108 202V86c0-36-36-52-62-36"/>
+      <path d="M28 42l26 16"/>
+      <path d="M22 36h22"/>
+      <path d="M20 32h8"/>
+      <path d="M42 118h72"/>
+      <path d="M78 118v16"/>
+      <path d="M68 134h20l3 18H66z"/>
+      <circle cx="108" cy="108" r="9"/>
+      <circle cx="108" cy="108" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
 
-<div class="wrap">
-  <section class="hero">
-    <div>
-      <p class="kicker">Nutrition science · Global health</p>
-      <h1>Kristen Pin-Chun Yang</h1>
-      <ul class="roles">
-        <li>Ph.D., CDM, CFPP</li>
-        <li>Course Builder for Nutrition, The University of Texas at Austin</li>
-        <li>Registered Dietitian (RD), Taiwan</li>
-      </ul>
-      <ul class="icons"><li><a href="mailto:Kristen.Yang@austin.utexas.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Kristen.Yang@austin.utexas.edu</span></a></li><li><a href="https://www.linkedin.com/in/kristen-p-yang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span></a></li><li><a href="https://github.com/kpyglobal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>GitHub</span></a></li><li><a href="https://orcid.org/0000-0003-4123-9192"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 8v8M9 8h2.500a3.500 3.500 0 0 1 0 8H9"/></svg><span>ORCID</span></a></li><li><a href="https://scholar.google.com/citations?user=yU73QM8AAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg><span>Google Scholar</span></a></li></ul>
-      <p class="places">
-        <a href="research.html#india">Bengaluru</a><i>/</i><a href="research.html#taiwan">Taipei &amp; Lanyu</a><i>/</i><a href="research.html#usa">Corvallis</a><i>/</i><a href="research.html#usa">Austin</a>
-      </p>
-    </div>
-    <div class="portrait-wrap"><img class="portrait" src="images/profile.jpg" alt="Portrait of Kristen Pin-Chun Yang" width="520" height="650"></div>
-  </section>
+  <div class="wrap">
 
-  <section class="read reveal" style="padding-top:28px">
-    <p>I study how nutrition science can reach the children and communities who need it most. My work runs from mouse models of malnutrition in the lab to a supplementation study with 150 children in Bengaluru, and from Taiwan&#8217;s national dietary guidelines to Indigenous food sovereignty projects. Today I build university-level nutrition courses for Texas high school students.</p>
-    <p><a class="arrow" href="about.html">More about me</a></p>
-  </section>
-
-  <section class="sec reveal">
-    <p class="kicker">Expertise</p>
-    <h2>What I work on</h2>
-    <div class="slider" data-slider tabindex="0" aria-roledescription="carousel" aria-label="Areas of expertise">
-      
-        <div class="slide" role="group" aria-label="1">
-          <h3>High school nutrition education</h3><p>I design college-aligned nutrition instruction for Texas high school students. At UT Austin, I am adapting NTR 306: Fundamentals of Nutrition for the OnRamps dual-enrollment program, with about 2,000 students anticipated in 2027, using a Canvas-based curriculum built on evidence-based nutrition science, nutrition policy, and the Texas TEKS standards.</p>
-          <div class="tags"><a class="tag" href="teaching.html">Teaching</a><a class="tag" href="research.html#usa">United States</a></div>
+    <section class="intro">
+      <figure class="portrait">
+        <svg class="portrait-blob" viewBox="0 0 400 440" aria-hidden="true">
+          <path fill="currentColor" d="M 215.3 38.9 C 245.8 41.6, 276.6 62.0, 303.5 79.9 C 330.4 97.7, 363.2 118.6, 376.6 146.1 C 390.0 173.6, 387.0 212.8, 383.7 244.7 C 380.3 276.7, 374.0 313.1, 356.3 337.8 C 338.6 362.5, 306.1 378.8, 277.5 393.0 C 248.8 407.2, 215.0 424.7, 184.5 423.0 C 154.0 421.4, 120.6 401.7, 94.4 383.2 C 68.1 364.8, 39.5 340.3, 26.8 312.3 C 14.1 284.3, 15.2 246.9, 18.2 215.4 C 21.3 183.9, 28.1 148.6, 45.2 123.3 C 62.3 98.0, 92.6 77.7, 120.9 63.6 C 149.3 49.5, 184.9 36.1, 215.3 38.9 Z"/>
+        </svg>
+        <img src="images/portrait-cutout.webp" alt="Portrait of Kristen Pin-Chun Yang" width="600" height="600">
+      </figure>
+      <div class="intro-copy">
+        <p class="kicker">Austin, TX · 30.27°N 97.74°W</p>
+        <h1><span class="underlined">Kristen<svg class="name-underline" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M3 10c28-6 55 7 90 2 30-4 62-5 96 3 6 1.4 8 2 11 1"/></svg></span><br>Pin-Chun Yang</h1>
+        <p class="identity">Global nutrition scientist | Food &amp; health | PhD, RD (twn)</p>
+        <div class="lede">
+          <p>I study how nutrition science can reach the children and communities who need it most. My work runs from mouse models of malnutrition in the lab to a supplementation study with 150 children in Bengaluru, and from Taiwan’s national dietary guidelines to Indigenous food sovereignty projects. Today I build university-level nutrition courses for Texas high school students.</p>
         </div>
-        <div class="slide" role="group" aria-label="2">
-          <h3>Epidemiology and population health</h3><p>My training is grounded in population-based nutrition research: survey design, dietary assessment (24-hour recalls, FFQs), anthropometrics and body composition, GIS mapping of health disparities, and quantitative analysis in R, Python, SAS, and SPSS. I have applied it to child malnutrition in Bengaluru, bone health and osteoporosis risk in Taiwan, and Indigenous adolescent nutrition, including a systematic review of 70 studies on Indigenous food systems and health equity.</p>
-          <div class="tags"><a class="tag" href="about.html">Methods</a><a class="tag" href="research.html#taiwan">Taiwan</a><a class="tag" href="research.html#india">India</a></div>
-        </div>
-        <div class="slide" role="group" aria-label="3">
-          <h3>Community-based nutrition research</h3><p>Mixed-methods studies with families in Bengaluru&#8217;s urban slums: a protein supplementation study with 150 malnourished children, plus 15 focus groups with 75 caregivers.</p>
-          <div class="tags"><a class="tag" href="research.html#india">India</a></div>
-        </div>
-        <div class="slide" role="group" aria-label="4">
-          <h3>From the bench to the community</h3><p>Mouse models of protein malnutrition used to test fish-derived and plant-based supplements for growth, bone, and immune function, before the same ideas were tried with children.</p>
-          <div class="tags"><a class="tag" href="research.html#india">India</a><a class="tag" href="research.html#taiwan">Taiwan</a></div>
-        </div>
-        <div class="slide" role="group" aria-label="5">
-          <h3>Indigenous food sovereignty</h3><p>Leading an international, interdisciplinary team with Oregon State University and Fu Jen Catholic University on food knowledge, cultural identity, and the nutrition and mental health of Atayal and Yami/Tao youth, with funding from Taiwan&#8217;s National Science and Technology Council and National Health Research Institutes.</p>
-          <div class="tags"><a class="tag" href="research.html#taiwan">Taiwan</a><a class="tag" href="research.html#pacific">Pacific</a></div>
-        </div>
-        <div class="slide" role="group" aria-label="6">
-          <h3>Nutrition policy and dietary guidelines</h3><p>Data harmonization and nutrient analysis for the 2017 revision of Taiwan&#8217;s National Food Guidelines, Dietary Reference Intakes, and Food Exchange Lists.</p>
-          <div class="tags"><a class="tag" href="research.html#taiwan">Taiwan</a></div>
-        </div>
-        <div class="slide" role="group" aria-label="7">
-          <h3>AI-supported knowledge systems</h3><p>TAROS, a community-led framework that uses AI to document and revitalize the culinary heritage of Pacific Austronesian communities.</p>
-          <div class="tags"><a class="tag" href="research.html#pacific">Pacific</a></div>
-        </div>
-      <div class="slider-bar">
-        <span class="counter" aria-live="polite">01 / 07</span>
-        <span class="arrows"><button data-prev aria-label="Previous">&#8592;</button><button data-next aria-label="Next">&#8594;</button></span>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <p class="read" style="padding-top:22px"><a class="arrow" href="research.html">See all research</a> &nbsp; <a class="arrow" href="publications.html">Publications and talks</a></p>
-  
-    <section class="contact reveal wrap-in">
+    <div class="hero-accents" aria-hidden="true">
+      <span class="tri-blend"></span>
+      <svg class="accent-squiggle" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M8 48c8-18 18-36 28-38 8-1.5 10 14 4 22-6 8-4 16 8 16 12 0 22-14 30-28"/>
+      </svg>
+    </div>
+
+    <section class="contact" id="contact">
       <p class="kicker">Contact</p>
       <h2>Get in touch</h2>
-      <p class="muted read">I am glad to talk about research collaborations, teaching, and community nutrition projects.</p>
-      <ul class="icons"><li><a href="mailto:Kristen.Yang@austin.utexas.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Kristen.Yang@austin.utexas.edu</span></a></li><li><a href="https://www.linkedin.com/in/kristen-p-yang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span></a></li><li><a href="https://github.com/kpyglobal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>GitHub</span></a></li><li><a href="https://orcid.org/0000-0003-4123-9192"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 8v8M9 8h2.500a3.500 3.500 0 0 1 0 8H9"/></svg><span>ORCID</span></a></li><li><a href="https://scholar.google.com/citations?user=yU73QM8AAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg><span>Google Scholar</span></a></li></ul>
-      <p class="muted" style="margin-top:16px">The University of Texas at Austin · Austin, Texas</p>
+      <p class="lede">I am glad to talk about research collaborations, teaching, and community nutrition projects.</p>
+      <ul class="links">
+        <li><a href="mailto:Kristen.Yang@austin.utexas.edu">Kristen.Yang@austin.utexas.edu</a></li>
+        <li><a href="https://www.linkedin.com/in/kristen-p-yang">LinkedIn</a></li>
+        <li><a href="https://github.com/kpyglobal">GitHub</a></li>
+        <li><a href="https://orcid.org/0000-0003-4123-9192">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=yU73QM8AAAAJ&amp;hl=en">Google Scholar</a></li>
+      </ul>
+      <p class="place">The University of Texas at Austin · Austin, Texas</p>
     </section>
-</div>
+
+  </div>
 </main>
 
-<footer class="site-footer"><div class="wrap">
-  <span>© 2026 Kristen Pin-Chun Yang</span>
-  <span>Austin, Texas · kristenyang.com</span>
-</div></footer>
-<script src="site.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Kristen Pin-Chun Yang</span>
+    <span>Austin, Texas · kristenyang.com</span>
+  </div>
+</footer>
 
+<script src="js/nav.js" defer></script>
 </body>
 </html>
