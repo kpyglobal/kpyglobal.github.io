@@ -63,8 +63,9 @@
 </svg>
   <div class="wrap">
 
+    <p class="hub-back"><a href="../travel.html" data-hub-place="europe">← Travel &amp; Chef</a></p>
     <nav class="crumb" aria-label="Breadcrumb"><ol>
-      <li><a href="../travel.html">Travel &amp; Chef</a></li>
+      <li><a href="../travel.html" data-hub-place="europe">Travel &amp; Chef</a></li>
       <li aria-current="page">Europe and the Mediterranean kitchen</li>
     </ol></nav>
     <div class="journal">
@@ -85,56 +86,29 @@
           <h2 id="places-h" class="journal-h">Places</h2>
           <div class="deck" data-deck tabindex="0" role="group" aria-roledescription="card stack" aria-label="Places">
             <ul class="flip-grid deck-track ">
-          <li class="flip" id="switzerland-card" data-globe-place="switzerland">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art" data-img="../images/travel/travel_switzerland.webp"><svg aria-hidden="true"><use href="#i-mountain"/></svg></span>
-                <h4>Switzerland</h4>
-                <p class="card-years">Sep 2017</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">Switzerland</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>Switzerland</h4>
-                <p class="card-over">Lakes and the Alps in September 2017.</p>
-                
-                <p class="card-detail">Zurich, Lucerne, Jungfrau</p>
-                <button type="button" class="flip-btn">Back</button>
-              </div>
-            </div>
+          <li class="deck-card" id="switzerland-card" data-globe-place="switzerland">
+            <span class="card-art" data-img="../images/travel/travel_switzerland.webp"><svg aria-hidden="true"><use href="#i-mountain"/></svg></span>
+            <h4>Switzerland</h4>
+            <p class="card-years">Sep 2017</p>
+            <p class="card-over">Lakes and the Alps in September 2017.</p>
+            
+            <p class="card-detail">Zurich, Lucerne, Jungfrau</p>
           </li>
-          <li class="flip" id="united-kingdom-card" data-globe-place="united-kingdom">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art"><svg aria-hidden="true"><use href="#i-city"/></svg></span>
-                <h4>United Kingdom</h4>
-                <p class="card-years">Jul 2018</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">United Kingdom</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>United Kingdom</h4>
-                <p class="card-over">A local&#x27;s slow Sunday in London with an old classmate.</p>
-                <p class="card-feel">“Thanks to my London friends for taking me along a locals&#x27; easy Sunday route”<span>London, 2018</span></p>
-                <p class="card-detail">London, and Mayfield Lavender in Surrey</p>
-                <button type="button" class="flip-btn">Back</button>
-              </div>
-            </div>
+          <li class="deck-card" id="united-kingdom-card" data-globe-place="united-kingdom">
+            <span class="card-art"><svg aria-hidden="true"><use href="#i-city"/></svg></span>
+            <h4>United Kingdom</h4>
+            <p class="card-years">Jul 2018</p>
+            <p class="card-over">A local&#x27;s slow Sunday in London with an old classmate.</p>
+            <p class="card-feel">“Thanks to my London friends for taking me along a locals&#x27; easy Sunday route”<span>London, 2018</span></p>
+            <p class="card-detail">London, and Mayfield Lavender in Surrey</p>
           </li>
-          <li class="flip" id="iceland-card" data-globe-place="iceland">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art" data-img="../images/travel/travel_iceland.webp"><svg aria-hidden="true"><use href="#i-mountain"/></svg></span>
-                <h4>Iceland</h4>
-                <p class="card-years">Jun 2022</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">Iceland</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>Iceland</h4>
-                <p class="card-over">My first dry-suit snorkel, in 2 °C glacier water.</p>
-                <p class="card-feel">“First time in a dry suit!”<span>Silfra, 2022</span></p>
-                <p class="card-detail">Snorkeling in the Silfra fissure · a geothermal lagoon</p>
-                <button type="button" class="flip-btn">Back</button>
-              </div>
-            </div>
+          <li class="deck-card" id="iceland-card" data-globe-place="iceland">
+            <span class="card-art" data-img="../images/travel/travel_iceland.webp"><svg aria-hidden="true"><use href="#i-mountain"/></svg></span>
+            <h4>Iceland</h4>
+            <p class="card-years">Jun 2022</p>
+            <p class="card-over">My first dry-suit snorkel, in 2 °C glacier water.</p>
+            <p class="card-feel">“First time in a dry suit!”<span>Silfra, 2022</span></p>
+            <p class="card-detail">Snorkeling in the Silfra fissure · a geothermal lagoon</p>
           </li>
             </ul>
             <div class="deck-ctrl">
@@ -150,87 +124,42 @@
           <h2 id="kitchen-h" class="journal-h">Kitchen</h2>
           <div class="deck" data-deck tabindex="0" role="group" aria-roledescription="card stack" aria-label="Kitchen">
             <ul class="flip-grid deck-track flip-grid--dish">
-          <li class="flip flip--dish" id="dish-paella" data-globe-place="spain">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art" data-img="../images/chef/chef_paella.webp"><svg aria-hidden="true"><use href="#i-pan"/></svg></span>
-                <h4>Paella</h4>
-                <p class="dish-tag">Mediterranean diet</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">Paella</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>Paella</h4>
-                <p class="card-note">Seafood rice with saffron, from the Mediterranean diet.</p>
-                <p class="card-ing">Chicken, Shrimp, Scallops, Minced garlic, Olive oil, White wine, Red onion, Green and red peppers…</p><p class="card-nutri">Research suggests saffron may have antidepressant and blood-lipid effects, but people who are pregnant, have low blood pressure, or have cardiovascular or psychiatric conditions should avoid high-dose tablets (for anything medical, please consult a doctor or dietitian).</p>
-                <div class="back-actions"><a class="recipe-btn" href="#recipe-paella" data-recipe="recipe-paella">Recipe</a><button type="button" class="flip-btn">Back</button></div>
-              </div>
-            </div>
+          <li class="deck-card deck-card--dish" id="dish-paella" data-globe-place="spain">
+            <span class="card-art" data-img="../images/chef/chef_paella.webp"><svg aria-hidden="true"><use href="#i-pan"/></svg></span>
+            <h4>Paella</h4>
+            <p class="dish-tag">Mediterranean diet</p>
+            <p class="card-note">Seafood rice with saffron, from the Mediterranean diet.</p><p class="card-ing">Chicken, Shrimp, Scallops, Minced garlic, Olive oil, White wine, Red onion, Green and red peppers…</p><p class="card-nutri">Research suggests saffron may have antidepressant and blood-lipid effects, but people who are pregnant, have low blood pressure, or have cardiovascular or psychiatric conditions should avoid high-dose tablets (for anything medical, please consult a doctor or dietitian).</p>
+            <a class="recipe-btn" href="#recipe-paella" data-recipe="recipe-paella">Recipe</a>
           </li>
-          <li class="flip flip--dish" id="dish-truffle-scallop-risotto" data-globe-place="italy">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art" data-img="../images/chef/chef_truffle-scallop-risotto.webp"><svg aria-hidden="true"><use href="#i-plate"/></svg></span>
-                <h4>Baked zucchini + truffle risotto with scallops</h4>
-                
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">Baked zucchini + truffle risotto with scallops</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>Baked zucchini + truffle risotto with scallops</h4>
-                <p class="card-note">Made with fresh Oregon black truffle.</p>
-                <p class="card-ing">Risotto: garlic, mushrooms, onion, butter, rice, chicken stock, cream, salt, black pepper, black truffle (or truffle paste), scallops, Baked zucchini: tomato, yellow zucchini, green zucchini, salt, pepper, Italian seasoning, olive oil</p>
-                <div class="back-actions"><a class="recipe-btn" href="#recipe-truffle-scallop-risotto" data-recipe="recipe-truffle-scallop-risotto">Recipe</a><button type="button" class="flip-btn">Back</button></div>
-              </div>
-            </div>
+          <li class="deck-card deck-card--dish" id="dish-truffle-scallop-risotto" data-globe-place="italy">
+            <span class="card-art" data-img="../images/chef/chef_truffle-scallop-risotto.webp"><svg aria-hidden="true"><use href="#i-plate"/></svg></span>
+            <h4>Baked zucchini + truffle risotto with scallops</h4>
+            
+            <p class="card-note">Made with fresh Oregon black truffle.</p><p class="card-ing">Risotto: garlic, mushrooms, onion, butter, rice, chicken stock, cream, salt, black pepper, black truffle (or truffle paste), scallops, Baked zucchini: tomato, yellow zucchini, green zucchini, salt, pepper, Italian seasoning, olive oil</p>
+            <a class="recipe-btn" href="#recipe-truffle-scallop-risotto" data-recipe="recipe-truffle-scallop-risotto">Recipe</a>
           </li>
-          <li class="flip flip--dish" id="dish-frittata" data-globe-place="italy">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art" data-img="../images/chef/chef_frittata.webp"><svg aria-hidden="true"><use href="#i-pan"/></svg></span>
-                <h4>Frittata</h4>
-                <p class="dish-tag">Healthy breakfast</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">Frittata</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>Frittata</h4>
-                <p class="card-note">A healthy, lazy week of breakfasts.</p>
-                <p class="card-ing">Eggs, Milk, Leftover vegetables from the fridge, Grated cheese</p><p class="card-nutri">A tasty, healthy lazy breakfast.</p>
-                <div class="back-actions"><a class="recipe-btn" href="#recipe-frittata" data-recipe="recipe-frittata">Recipe</a><button type="button" class="flip-btn">Back</button></div>
-              </div>
-            </div>
+          <li class="deck-card deck-card--dish" id="dish-frittata" data-globe-place="italy">
+            <span class="card-art" data-img="../images/chef/chef_frittata.webp"><svg aria-hidden="true"><use href="#i-pan"/></svg></span>
+            <h4>Frittata</h4>
+            <p class="dish-tag">Healthy breakfast</p>
+            <p class="card-note">A healthy, lazy week of breakfasts.</p><p class="card-ing">Eggs, Milk, Leftover vegetables from the fridge, Grated cheese</p><p class="card-nutri">A tasty, healthy lazy breakfast.</p>
+            <a class="recipe-btn" href="#recipe-frittata" data-recipe="recipe-frittata">Recipe</a>
           </li>
-          <li class="flip flip--dish flip--rep" id="dish-swiss-chocolates" data-globe-place="switzerland">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art" data-img="../images/travel/travel_swiss-chocolates.webp"><svg aria-hidden="true"><use href="#i-plate"/></svg></span>
-                <h4>Swiss chocolates</h4>
-                <p class="dish-tag dish-tag--local">Local taste</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">Swiss chocolates</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>Swiss chocolates</h4>
-                <p class="card-years">Zurich · 2017</p>
-                <p class="card-note">Chocolates and truffles at a Zurich counter.</p>
-                <p class="placeholder-line">From her trip, not her recipe.</p>
-                <div class="back-actions"><button type="button" class="flip-btn">Back</button></div>
-              </div>
-            </div>
+          <li class="deck-card deck-card--dish" id="dish-swiss-chocolates" data-globe-place="switzerland">
+            <span class="card-art" data-img="../images/travel/travel_swiss-chocolates.webp"><svg aria-hidden="true"><use href="#i-plate"/></svg></span>
+            <h4>Swiss chocolates</h4>
+            <p class="dish-tag dish-tag--local">Local taste</p>
+            <p class="card-years">Zurich · 2017</p>
+            <p class="card-note">Chocolates and truffles at a Zurich counter.</p>
+            <p class="placeholder-line">From her trip, not her recipe.</p>
           </li>
-          <li class="flip flip--dish flip--rep" id="dish-london-tapas" data-globe-place="united-kingdom">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <span class="card-art" data-img="../images/travel/travel_london-tapas.webp"><svg aria-hidden="true"><use href="#i-plate"/></svg></span>
-                <h4>Tapas at Barrafina</h4>
-                <p class="dish-tag dish-tag--local">Local taste</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">Tapas at Barrafina</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>Tapas at Barrafina</h4>
-                <p class="card-years">London · 2018</p>
-                <p class="card-note">Spanish tapas at Barrafina, a Michelin-star find by an old classmate.</p>
-                <p class="placeholder-line">From her trip, not her recipe.</p>
-                <div class="back-actions"><button type="button" class="flip-btn">Back</button></div>
-              </div>
-            </div>
+          <li class="deck-card deck-card--dish" id="dish-london-tapas" data-globe-place="united-kingdom">
+            <span class="card-art" data-img="../images/travel/travel_london-tapas.webp"><svg aria-hidden="true"><use href="#i-plate"/></svg></span>
+            <h4>Tapas at Barrafina</h4>
+            <p class="dish-tag dish-tag--local">Local taste</p>
+            <p class="card-years">London · 2018</p>
+            <p class="card-note">Spanish tapas at Barrafina, a Michelin-star find by an old classmate.</p>
+            <p class="placeholder-line">From her trip, not her recipe.</p>
           </li>
             </ul>
             <div class="deck-ctrl">
@@ -281,28 +210,36 @@
         </section>
 
         <nav class="pn-wrap" aria-label="Other regions">
-          <a class="pn pn-prev" href="southeast-asia.html"><span class="pn-art has-img vt-art" style="view-transition-name: art-southeast-asia"><img src="../images/chef/chef_mango-pomelo-sago.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span><span class="pn-text"><small>← Previous</small><b>Southeast Asia, Hong Kong and India</b></span></a>
-          <a class="pn pn-next" href="north-america.html"><span class="pn-text"><small>Next →</small><b>North America</b></span><span class="pn-art has-img vt-art" style="view-transition-name: art-north-america"><img src="../images/chef/chef_rose-apple-pie.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span></a>
-          <a class="pn-back" href="../travel.html">Back to all regions</a>
+          <a class="pn pn-prev" href="southeast-asia.html" data-hub-place="southeast-asia"><span class="pn-art has-img vt-art" style="view-transition-name: art-southeast-asia"><img src="../images/chef/chef_mango-pomelo-sago.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span><span class="pn-text"><small>← Previous</small><b>Southeast Asia, Hong Kong and India</b></span></a>
+          <a class="pn pn-next" href="north-america.html" data-hub-place="north-america"><span class="pn-text"><small>Next →</small><b>North America</b></span><span class="pn-art has-img vt-art" style="view-transition-name: art-north-america"><img src="../images/chef/chef_rose-apple-pie.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span></a>
+          <a class="pn-back" href="../travel.html" data-hub-place="europe">Back to all regions</a>
         </nav>
       </div>
       <aside class="journal-globe">
-        <div class="globe-block globe-block--mini" data-globe data-intro data-lon="5" data-lat="48" data-visited="CHE GBR ISL">
+        <div class="globe-block globe-block--mini" data-globe data-intro data-current="switzerland" data-lon="5" data-lat="48" data-visited="CHE GBR ISL">
           <div class="globe-ui" hidden>
             <div class="globe-stage">
-              <canvas class="globe-canvas" role="img" aria-label="Small globe. Turn a card to see where it is."></canvas>
+              <canvas class="globe-canvas" role="img" aria-label="Small globe. Swipe a card to turn it, or pick a region below."></canvas>
               <div class="globe-pins"></div>
             </div>
             <p class="map-credit">Map data: Natural Earth</p>
           </div>
           <nav class="globe-nav visually-hidden" aria-label="Places on this page">
-          <a href="#switzerland-card" data-place="switzerland" data-lon="8.3" data-lat="46.8" data-iso="CHE">Switzerland</a>
-          <a href="#united-kingdom-card" data-place="united-kingdom" data-lon="-0.13" data-lat="51.5" data-iso="GBR">United Kingdom</a>
-          <a href="#iceland-card" data-place="iceland" data-lon="-19.0" data-lat="64.9" data-iso="ISL">Iceland</a>
-          <a href="#dish-paella" data-place="spain" data-lon="-3.7" data-lat="40.4" data-iso="ESP">Spain (kitchen)</a>
-          <a href="#dish-truffle-scallop-risotto" data-place="italy" data-lon="12.5" data-lat="42.5" data-iso="ITA">Italy (kitchen)</a>
+          <a href="#switzerland-card" data-place="switzerland" data-lon="8.3" data-lat="46.8" data-iso="CHE" tabindex="-1">Switzerland</a>
+          <a href="#united-kingdom-card" data-place="united-kingdom" data-lon="-0.13" data-lat="51.5" data-iso="GBR" tabindex="-1">United Kingdom</a>
+          <a href="#iceland-card" data-place="iceland" data-lon="-19.0" data-lat="64.9" data-iso="ISL" tabindex="-1">Iceland</a>
+          <a href="#dish-paella" data-place="spain" data-lon="-3.7" data-lat="40.4" data-iso="ESP" tabindex="-1">Spain (kitchen)</a>
+          <a href="#dish-truffle-scallop-risotto" data-place="italy" data-lon="12.5" data-lat="42.5" data-iso="ITA" tabindex="-1">Italy (kitchen)</a>
           </nav>
         </div>
+        <ul class="globe-siblings" aria-label="Travel regions">
+          <li><a href="taiwan.html" data-hub-place="taiwan">Taiwan</a></li>
+          <li><a href="japan-korea.html" data-hub-place="japan-korea">Japan &amp; Korea</a></li>
+          <li><a href="southeast-asia.html" data-hub-place="southeast-asia">Southeast Asia</a></li>
+          <li><span aria-current="page">Europe</span></li>
+          <li><a href="north-america.html" data-hub-place="north-america">North America</a></li>
+          <li><a href="oceania.html" data-hub-place="oceania">Oceania</a></li>
+        </ul>
       </aside>
     </div>
 

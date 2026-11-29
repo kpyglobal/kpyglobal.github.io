@@ -347,6 +347,14 @@
       place.pin = btn;
     });
     pinsBox.setAttribute("aria-hidden", "true");
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+      if (nav.classList.contains("visually-hidden") || a.classList.contains("visually-hidden")) {
+        a.setAttribute("tabindex", "-1");
+      }
+    });
+    Array.prototype.forEach.call(block.querySelectorAll(".globe-fallback a, .map-pin"), function (a) {
+      a.setAttribute("tabindex", "-1");
+    });
 
     function toXYFactory(cx, cy, r) {
       return function (p) {
@@ -611,6 +619,22 @@
       try { sessionStorage.setItem("globe-lon", String(rotLon)); } catch (err) {}
     }
 
+    function hubStoreKey() {
+      if (document.body.classList.contains("page-travel")) return "hub-place:travel";
+      if (document.body.classList.contains("page-research")) return "hub-place:research";
+      return "";
+    }
+
+    function saveHubPlace(idOrPlace) {
+      var key = hubStoreKey();
+      var id = idOrPlace;
+      if (idOrPlace && typeof idOrPlace === "object") {
+        id = (idOrPlace.el && idOrPlace.el.getAttribute("data-hub-place")) || idOrPlace.id || "";
+      }
+      if (!key || !id || id.indexOf("pin-") === 0) return;
+      try { sessionStorage.setItem(key, id); } catch (err) {}
+    }
+
     function goTo(place) {
       var href = place.href;
       if (!href) return;
@@ -623,11 +647,13 @@
       }
       if (!navigate) return;
       if (new URL(href, location.href).pathname === location.pathname) return;
+      saveHubPlace(place);
       saveTurn();
       window.location.href = href;
     }
 
-    /* One short turn, highlight, and navigate or scroll start together. */
+    /* Quiet or instant: just turn. A click that leaves the page navigates at once
+       so the view-transition morph is the one 250ms motion (no pre-roll). */
     function selectPlace(id, instant, quiet, dur) {
       var place = null;
       for (var i = 0; i < places.length; i++) {
@@ -645,8 +671,14 @@
       var dest = aim(place.lon, place.lat);
       var instantly = instant || REDUCE.matches;
       var silent = quiet || instant;
+      var leaving = !silent && place.href && place.href.charAt(0) !== "#" && navigate &&
+        new URL(place.href, location.href).pathname !== location.pathname;
       if (isHorizon && !dockVisible) setDockVisible(true, false);
       selected = place;
+      if (leaving) {
+        goTo(place);
+        return;
+      }
       rotateTo(dest.lon, dest.lat, instantly, null, dur != null ? dur : duration);
       if (!silent) goTo(place);
     }
@@ -735,26 +767,40 @@
       window.addEventListener("scroll", onScroll, { passive: true });
     }
 
-    ui.hidden = false;
-    block.classList.add("globe-on");
     document.body.classList.add("globe-ready");
     if (isHorizon) document.body.classList.add("globe-horizon");
     resize();
 
-    /* data-intro: arrive from the previous globe position and turn a short way to this region. */
-    if (block.hasAttribute("data-intro") && !isHorizon) {
-      var from = NaN;
-      try { from = parseFloat(sessionStorage.getItem("globe-lon")); } catch (err) {}
-      if (isNaN(from) || Math.abs(((from - homeLon + 540) % 360) - 180) < 8) from = homeLon - 40;
-      rotLon = from;
-      var here = block.getAttribute("data-current");
-      if (here) selectPlace(here, false, true);
-      else rotateTo(homeLon, homeLat, false, null, duration);
-    }
+    /* Aim at once so the first visible frame (and the view-transition snapshot)
+       is already at the right place. The morph is the one 250ms turn. */
+    var savedId = "";
+    try { savedId = sessionStorage.getItem(hubStoreKey()) || ""; } catch (err) {}
+    var here = block.getAttribute("data-current") || ((isHub || isSplit || block.hasAttribute("data-hub")) ? savedId : "");
+    if (here) selectPlace(here, true, true);
 
     var hash = (location.hash || "").replace(/^#/, "");
     if (hash) selectPlace(hash, true);
+
+    ui.hidden = false;
+    block.classList.add("globe-on");
   }
+
+  function hubStoreFromBody() {
+    return document.body.classList.contains("page-travel") ? "hub-place:travel"
+      : document.body.classList.contains("page-research") ? "hub-place:research" : "";
+  }
+  function writeHubPlace(id) {
+    var key = hubStoreFromBody();
+    if (!key || !id) return;
+    try { sessionStorage.setItem(key, id); } catch (err) {}
+  }
+  var back = document.querySelector(".hub-back a[data-hub-place]");
+  if (back) writeHubPlace(back.getAttribute("data-hub-place"));
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-hub-place]");
+    if (!a) return;
+    writeHubPlace(a.getAttribute("data-hub-place"));
+  });
 
   loadLands(); /* start the fetch, or read the session cache, right away */
 

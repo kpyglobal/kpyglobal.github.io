@@ -82,8 +82,9 @@
   </div>
 
   <div class="wrap">
-<nav class="crumb" aria-label="Breadcrumb"><ol>
-      <li><a href="research.html">Research</a></li>
+<p class="hub-back"><a href="research.html" data-hub-place="taiwan">← Research &amp; Education</a></p>
+    <nav class="crumb" aria-label="Breadcrumb"><ol>
+      <li><a href="research.html" data-hub-place="taiwan">Research</a></li>
       <li aria-current="page">Taiwan</li>
     </ol></nav>
     <div class="journal">
@@ -161,9 +162,9 @@
     </section>
 
         <nav class="pn-wrap" aria-label="Other research places">
-      <a class="pn pn-prev" href="research-india.html"><span class="pn-art vt-art" style="view-transition-name: art-india"><img src="images/research/india.svg" alt="" width="80" height="80" decoding="async" loading="lazy"></span><span class="pn-text"><small>← Previous</small><b>India</b></span></a>
-      <a class="pn pn-next" href="research-usa.html"><span class="pn-text"><small>Next →</small><b>United States</b></span><span class="pn-art vt-art" style="view-transition-name: art-usa"><img src="images/research/usa.svg" alt="" width="80" height="80" decoding="async" loading="lazy"></span></a>
-      <a class="pn-back" href="research.html">Back to Research &amp; Education</a>
+      <a class="pn pn-prev" href="research-india.html" data-hub-place="india"><span class="pn-art vt-art" style="view-transition-name: art-india"><img src="images/research/india.svg" alt="" width="80" height="80" decoding="async" loading="lazy"></span><span class="pn-text"><small>← Previous</small><b>India</b></span></a>
+      <a class="pn pn-next" href="research-usa.html" data-hub-place="usa"><span class="pn-text"><small>Next →</small><b>United States</b></span><span class="pn-art vt-art" style="view-transition-name: art-usa"><img src="images/research/usa.svg" alt="" width="80" height="80" decoding="async" loading="lazy"></span></a>
+      <a class="pn-back" href="research.html" data-hub-place="taiwan">Back to Research &amp; Education</a>
     </nav>
 
 </div>
@@ -177,11 +178,16 @@
           <p class="map-credit">Map data: Natural Earth</p>
         </div>
         <nav class="globe-nav visually-hidden" aria-label="Research places">
-          <a href="research-india.html" data-place="india" data-lon="77.59" data-lat="12.97" data-iso="IND">India</a>
-          <a href="research-taiwan.html" data-place="taiwan" data-lon="120.96" data-lat="23.7" data-iso="TWN">Taiwan</a>
-          <a href="research-usa.html" data-place="usa" data-lon="-97.74" data-lat="30.27" data-iso="USA">United States</a>
+          <a href="research-india.html" data-place="india" data-hub-place="india" tabindex="-1" data-lon="77.59" data-lat="12.97" data-iso="IND">India</a>
+          <a href="research-taiwan.html" data-place="taiwan" data-hub-place="taiwan" tabindex="-1" data-lon="120.96" data-lat="23.7" data-iso="TWN">Taiwan</a>
+          <a href="research-usa.html" data-place="usa" data-hub-place="usa" tabindex="-1" data-lon="-97.74" data-lat="30.27" data-iso="USA">United States</a>
         </nav>
       </div>
+        <ul class="globe-siblings" aria-label="Research places">
+          <li><a href="research-india.html" data-hub-place="india">India</a></li>
+          <li><span aria-current="page">Taiwan</span></li>
+          <li><a href="research-usa.html" data-hub-place="usa">United States</a></li>
+        </ul>
     </aside>
     </div>
   </div>

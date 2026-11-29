@@ -1,4 +1,4 @@
-/* Travel & Chef: watercolor previews, flip cards, recipe popup. Vanilla, no build. */
+/* Travel & Chef: watercolor previews, swipe decks, recipe popup. Vanilla, no build. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -32,34 +32,8 @@
     Array.prototype.forEach.call(artBoxes, loadArt);
   }
 
-  /* 2. Flip cards. Turning a card also turns the globe to its place. */
+  /* 2. Swipe decks: drag, arrows, keys, or a peeking card. The globe follows. */
   var globe = document.querySelector("[data-globe]");
-
-  function setFlip(card, on) {
-    card.classList.toggle("is-flipped", on);
-    card.querySelector(".flip-front").inert = on;
-    card.querySelector(".flip-back").inert = !on;
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll(".flip"), function (card) {
-    setFlip(card, false);
-  });
-
-  document.addEventListener("click", function (e) {
-    var card = e.target.closest(".flip");
-    if (!card || e.target.closest("a")) return;
-    var onFront = !!e.target.closest(".flip-front");
-    if (!onFront && !e.target.closest(".flip-btn")) return;
-    setFlip(card, onFront);
-    var btn = card.querySelector(onFront ? ".flip-back .flip-btn" : ".flip-front .flip-btn");
-    if (btn) btn.focus({ preventScroll: true });
-    var place = card.getAttribute("data-globe-place");
-    if (globe && place) {
-      globe.dispatchEvent(new CustomEvent("globe-select", { detail: place }));
-    }
-  });
-
-  /* 3. Swipe decks: drag, arrows or keys turn one card like a book page. */
   var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
   Array.prototype.forEach.call(document.querySelectorAll("[data-deck]"), function (deck) {
     var track = deck.querySelector(".deck-track");
@@ -75,9 +49,11 @@
         var d = i - cur;
         c.classList.toggle("is-past", d < 0);
         c.classList.toggle("is-far", d > 2);
+        c.classList.toggle("is-peek", d > 0 && d <= 2);
         c.style.setProperty("--d", Math.max(0, d));
         c.style.zIndex = d < 0 ? 0 : 10 - d;
-        c.inert = d !== 0;
+        /* Only gone cards are inert; peeking cards stay clickable so you can jump to them. */
+        c.inert = d < 0 || d > 2;
       });
       count.textContent = (cur + 1) + " / " + cards.length;
       Array.prototype.forEach.call(dots, function (dot, i) {
@@ -89,7 +65,6 @@
 
     function go(i) {
       if (i < 0 || i >= cards.length || i === cur) return;
-      if (cards[cur].classList.contains("is-flipped")) setFlip(cards[cur], false);
       cur = i;
       layout();
       var place = cards[cur].getAttribute("data-globe-place");
@@ -156,10 +131,17 @@
     track.addEventListener("pointerup", release);
     track.addEventListener("pointercancel", release);
     track.addEventListener("dragstart", function (e) { e.preventDefault(); });
-    /* A drag is not a tap: swallow the click that follows it. */
     deck.addEventListener("click", function (e) {
       if (eat) { e.stopPropagation(); e.preventDefault(); }
     }, true);
+
+    cards.forEach(function (c, i) {
+      c.addEventListener("click", function (e) {
+        if (eat || i === cur) return;
+        if (e.target.closest("a")) return;
+        go(i);
+      });
+    });
 
     prev.addEventListener("click", function () { go(cur - 1); });
     next.addEventListener("click", function () { go(cur + 1); });
@@ -167,7 +149,6 @@
       if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); }
       if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); }
     });
-    /* A pin was chosen on the globe: bring its card to the front. */
     document.addEventListener("globe-arrive", function (e) {
       var i = cards.indexOf(document.getElementById(e.detail));
       if (i >= 0) go(i);
@@ -176,7 +157,7 @@
     layout();
   });
 
-  /* 4. Recipe popup. Without JS the links jump to the recipe sections. */
+  /* 3. Recipe popup. Without JS the links jump to the recipe sections. */
   var dlg = document.querySelector(".recipe-dialog");
   if (!dlg || typeof dlg.showModal !== "function") return;
   root.classList.add("js-dialog");
@@ -191,7 +172,7 @@
     body.appendChild(copy);
     var h = copy.querySelector("h3");
     dlg.setAttribute("aria-label", h ? h.textContent : "Recipe");
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
     return true;
   }
 
@@ -202,5 +183,9 @@
   dlg.addEventListener("click", function (e) {
     if (e.target === dlg) dlg.close();
   });
-  if (location.hash.indexOf("#recipe-") === 0) openRecipe(location.hash.slice(1));
+  function fromHash() {
+    if (location.hash.indexOf("#recipe-") === 0) openRecipe(location.hash.slice(1));
+  }
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 })();

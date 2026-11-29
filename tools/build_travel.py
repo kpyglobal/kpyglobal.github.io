@@ -274,17 +274,25 @@ def pager_link(r, pre, label, side):
     art_html = vt_img(r, pre, "pn-art")
     text = f'<span class="pn-text"><small>{label}</small><b>{e(r["en"])}</b></span>'
     inner = art_html + text if side == "prev" else text + art_html
-    return f'<a class="pn pn-{side}" href="{r["slug"]}.html">{inner}</a>'
+    return f'<a class="pn pn-{side}" href="{r["slug"]}.html" data-hub-place="{r["slug"]}">{inner}</a>'
 
 def globe_block(r, places, pre):
     nav = "\n".join(
-        f'          <a href="#{p.get("card", p["id"])}" data-place="{p["id"]}" data-lon="{p["lon"]}" data-lat="{p["lat"]}" data-iso="{p["iso"]}">{e(p["name"])}</a>'
+        f'          <a href="#{p.get("card", p["id"])}" data-place="{p["id"]}" data-lon="{p["lon"]}" data-lat="{p["lat"]}" data-iso="{p["iso"]}" tabindex="-1">{e(p["name"])}</a>'
         for p in places)
-    return f'''      <aside class="journal-globe">
-        <div class="globe-block globe-block--mini" data-globe data-intro data-lon="{r["lon"]}" data-lat="{r["lat"]}" data-visited="{r["visited"]}">
+    sibs = []
+    for s in REGIONS:
+        if s["slug"] == r["slug"]:
+            sibs.append(f'          <li><span aria-current="page">{e(HUB[s["slug"]]["button"])}</span></li>')
+        else:
+            sibs.append(
+                f'          <li><a href="{s["slug"]}.html" data-hub-place="{s["slug"]}">{e(HUB[s["slug"]]["button"])}</a></li>'
+            )
+    return f"""      <aside class="journal-globe">
+        <div class="globe-block globe-block--mini" data-globe data-intro data-current="{places[0]["id"] if places else ""}" data-lon="{r["lon"]}" data-lat="{r["lat"]}" data-visited="{r["visited"]}">
           <div class="globe-ui" hidden>
             <div class="globe-stage">
-              <canvas class="globe-canvas" role="img" aria-label="Small globe. Turn a card to see where it is."></canvas>
+              <canvas class="globe-canvas" role="img" aria-label="Small globe. Swipe a card to turn it, or pick a region below."></canvas>
               <div class="globe-pins"></div>
             </div>
             <p class="map-credit">Map data: Natural Earth</p>
@@ -293,77 +301,55 @@ def globe_block(r, places, pre):
 {nav}
           </nav>
         </div>
-      </aside>'''
+        <ul class="globe-siblings" aria-label="Travel regions">
+{chr(10).join(sibs)}
+        </ul>
+      </aside>"""
 
 def place_card(p, pre):
     over, feel, feel_src = p["over"], p["feel"], p["feel_src"]
     detail = (p["detail"] if p.get("raw") else e(p["detail"])) if p["detail"] else '<span class="placeholder-line">Details to come.</span>'
     feel_html = f'<p class="card-feel">“{e(feel)}”<span>{e(feel_src)}</span></p>' if feel else ''
-    return f'''          <li class="flip" id="{p["id"]}-card" data-globe-place="{p["pin"]}">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                {art(p["icon"], p["id"] if p["ref"] else None, pre, kind="travel")}
-                <h4>{e(p["name"])}</h4>
-                <p class="card-years">{e(p["years"])}</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">{e(p["name"])}</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>{e(p["name"])}</h4>
-                <p class="card-over">{e(over)}</p>
-                {feel_html}
-                <p class="card-detail">{detail}</p>
-                <button type="button" class="flip-btn">Back</button>
-              </div>
-            </div>
-          </li>'''
+    return f"""          <li class="deck-card" id="{p["id"]}-card" data-globe-place="{p["pin"]}">
+            {art(p["icon"], p["id"] if p["ref"] else None, pre, kind="travel")}
+            <h4>{e(p["name"])}</h4>
+            <p class="card-years">{e(p["years"])}</p>
+            <p class="card-over">{e(over)}</p>
+            {feel_html}
+            <p class="card-detail">{detail}</p>
+          </li>"""
 
 def rep_card(d, pre):
-    return f'''          <li class="flip flip--dish flip--rep" id="dish-{d["slug"]}" data-globe-place="{d["pin"]}">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                {art(d["icon"], d["slug"], pre, kind="travel")}
-                <h4>{e(d["en"])}</h4>
-                <p class="dish-tag dish-tag--local">Local taste</p>
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">{e(d["en"])}</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>{e(d["en"])}</h4>
-                <p class="card-years">{e(d["place"])} · {e(d["year"])}</p>
-                <p class="card-note">{e(d["line"])}</p>
-                <p class="placeholder-line">From her trip, not her recipe.</p>
-                <div class="back-actions"><button type="button" class="flip-btn">Back</button></div>
-              </div>
-            </div>
-          </li>'''
+    return f"""          <li class="deck-card deck-card--dish" id="dish-{d["slug"]}" data-globe-place="{d["pin"]}">
+            {art(d["icon"], d["slug"], pre, kind="travel")}
+            <h4>{e(d["en"])}</h4>
+            <p class="dish-tag dish-tag--local">Local taste</p>
+            <p class="card-years">{e(d["place"])} · {e(d["year"])}</p>
+            <p class="card-note">{e(d["line"])}</p>
+            <p class="placeholder-line">From her trip, not her recipe.</p>
+          </li>"""
 
 def dish_card(r, place_id, pre):
     tag = f'<p class="dish-tag">{e(r["tag"])}</p>' if r.get("tag") else ''
     if r["status"] == "none":
-        back_body = '<p class="placeholder-line">No recipe in her post.</p>'
+        extra = '<p class="placeholder-line">No recipe in her post.</p>'
         btn = ''
     elif r.get("video"):
-        back_body = f'<p>Color: {", ".join(r["ingredients"])}</p><p>The full method is in the fan-page video.</p>'
+        extra = f'<p class="card-note">{e(r["note"])}</p><p>The full method is in the fan-page video.</p>'
         btn = f'<a class="recipe-btn" href="{r["source"]}">Video post</a>'
     else:
         ing = ", ".join(r["ingredients"][:8]) + ("…" if len(r["ingredients"]) > 8 else "")
-        back_body = f'<p class="card-ing">{e(ing)}</p>' + (f'<p class="card-nutri">{e(r["nutrition"])}</p>' if r.get("nutrition") else '')
+        extra = (f'<p class="card-note">{e(r["note"])}</p>' if r.get("note") else '') + f'<p class="card-ing">{e(ing)}</p>'
+        if r.get("nutrition"):
+            extra += f'<p class="card-nutri">{e(r["nutrition"])}</p>'
         btn = f'<a class="recipe-btn" href="#recipe-{r["slug"]}" data-recipe="recipe-{r["slug"]}">Recipe</a>'
-    return f'''          <li class="flip flip--dish" id="dish-{r["slug"]}" data-globe-place="{place_id}">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                {art(r["icon"], r["slug"], pre)}
-                <h4>{e(r["en"])}</h4>
-                {tag}
-                <button type="button" class="flip-btn"><svg aria-hidden="true"><use href="#i-flip"/></svg>Flip <span class="visually-hidden">{e(r["en"])}</span></button>
-              </div>
-              <div class="flip-face flip-back">
-                <h4>{e(r["en"])}</h4>
-                <p class="card-note">{e(r["note"])}</p>
-                {back_body}
-                <div class="back-actions">{btn}<button type="button" class="flip-btn">Back</button></div>
-              </div>
-            </div>
-          </li>'''
+    return f"""          <li class="deck-card deck-card--dish" id="dish-{r["slug"]}" data-globe-place="{place_id}">
+            {art(r["icon"], r["slug"], pre)}
+            <h4>{e(r["en"])}</h4>
+            {tag}
+            {extra}
+            {btn}
+          </li>"""
 
 def deck(label, items, n, extra=""):
     """A swipe deck when there are 2+ cards; travel.js turns it into a page-turn stack."""
@@ -421,8 +407,9 @@ def subpage(i, r):
     recipes = "\n".join(x for x in (recipe_article(d) for d in dishes) if x)
     prev_r = REGIONS[i - 1]; next_r = REGIONS[(i + 1) % len(REGIONS)]
     main = f'''
+    <p class="hub-back"><a href="../travel.html" data-hub-place="{r["slug"]}">← Travel &amp; Chef</a></p>
     <nav class="crumb" aria-label="Breadcrumb"><ol>
-      <li><a href="../travel.html">Travel &amp; Chef</a></li>
+      <li><a href="../travel.html" data-hub-place="{r["slug"]}">Travel &amp; Chef</a></li>
       <li aria-current="page">{e(r["en"])}</li>
     </ol></nav>
     <div class="journal">
@@ -464,7 +451,7 @@ def subpage(i, r):
         <nav class="pn-wrap" aria-label="Other regions">
           {pager_link(prev_r, pre, "← Previous", "prev")}
           {pager_link(next_r, pre, "Next →", "next")}
-          <a class="pn-back" href="../travel.html">Back to all regions</a>
+          <a class="pn-back" href="../travel.html" data-hub-place="{r["slug"]}">Back to all regions</a>
         </nav>
       </div>
 {globe_block(r, allp, pre)}
@@ -537,7 +524,7 @@ def mainpage():
     for r in REGIONS:
         h = HUB[r["slug"]]
         preview_cards.append(
-            '        <a class="region-card" id="{slug}" href="travel/{slug}.html" data-goto="{slug}" hidden>\n'
+            '        <a class="region-card" id="{slug}" href="travel/{slug}.html" data-goto="{slug}" data-hub-place="{slug}" hidden>\n'
             '          {art}\n'
             '          <span class="cue" aria-hidden="true">Open →</span>\n'
             '          <span class="region-name">{name}</span>\n'
@@ -550,13 +537,13 @@ def mainpage():
             )
         )
         buttons.append(
-            '        <a class="hub-btn" href="travel/{slug}.html" data-pin="none" data-place="{slug}" data-lon="{lon}" data-lat="{lat}" data-iso="{iso}">{button}</a>'.format(
+            '        <a class="hub-btn" href="travel/{slug}.html" data-pin="none" data-place="{slug}" data-hub-place="{slug}" data-lon="{lon}" data-lat="{lat}" data-iso="{iso}">{button}</a>'.format(
                 slug=r["slug"], lon=r["lon"], lat=r["lat"], iso=r["iso"], button=e(h["button"])
             )
         )
     for pid, (n, lon, lat, iso, reg) in PINS.items():
         pins.append(
-            '        <a class="visually-hidden" href="travel/{reg}.html" data-place="pin-{pid}" data-lon="{lon}" data-lat="{lat}" data-iso="{iso}">{name}</a>'.format(
+            '        <a class="visually-hidden" href="travel/{reg}.html" data-place="pin-{pid}" data-hub-place="{reg}" tabindex="-1" data-lon="{lon}" data-lat="{lat}" data-iso="{iso}">{name}</a>'.format(
                 reg=reg, pid=pid, lon=lon, lat=lat, iso=iso, name=e(n)
             )
         )
@@ -637,7 +624,8 @@ def recipes_page():
             if art:
                 articles.append(art)
     main = (
-        '\n    <nav class="crumb" aria-label="Breadcrumb"><ol>\n'
+        '\n    <p class="hub-back"><a href="../travel.html">← Travel &amp; Chef</a></p>\n'
+        '    <nav class="crumb" aria-label="Breadcrumb"><ol>\n'
         '      <li><a href="../travel.html">Travel &amp; Chef</a></li>\n'
         '      <li aria-current="page">Recipes</li>\n'
         '    </ol></nav>\n'

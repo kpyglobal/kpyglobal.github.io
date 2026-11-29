@@ -1614,6 +1614,9 @@ details.more summary:hover { color: var(--ink); }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   max-width: 360px;
+  padding: 0 20px 16px 0;
+  box-sizing: content-box;
+  overflow: visible;
   perspective: 1800px;
   touch-action: pan-y;
   user-select: none;
@@ -1622,11 +1625,17 @@ details.more summary:hover { color: var(--ink); }
 .deck.is-on .deck-track > li {
   grid-area: 1 / 1;
   transform-origin: left center;
-  transform: translate(calc(var(--d, 0) * 10px), calc(var(--d, 0) * 5px)) scale(calc(1 - var(--d, 0) * 0.035));
+  /* Offset more than the shrink so a sliver of later cards sticks out and can be clicked. */
+  transform: translate(calc(var(--d, 0) * 24px), calc(var(--d, 0) * 12px)) scale(calc(1 - var(--d, 0) * 0.035));
   transition: transform .25s ease-out, opacity .25s ease-out, visibility 0s;
 }
-.deck.is-on .deck-track > li .flip-face { box-shadow: 0 1px 2px rgba(26, 25, 23, 0.04); }
-.deck.is-on .deck-track > li:not(.is-past):not([inert]) .flip-face { box-shadow: 0 10px 28px rgba(26, 25, 23, 0.1); }
+.deck.is-on .deck-track > li .flip-face,
+.deck.is-on .deck-track > li.deck-card { box-shadow: 0 1px 2px rgba(26, 25, 23, 0.04); }
+.deck.is-on .deck-track > li:not(.is-past):not(.is-far) .flip-face,
+.deck.is-on .deck-track > li.deck-card:not(.is-past):not(.is-far) { box-shadow: 0 10px 28px rgba(26, 25, 23, 0.1); }
+.deck.is-on .deck-track > li { pointer-events: none; }
+.deck.is-on .deck-track > li:not(.is-past):not(.is-far) { pointer-events: auto; cursor: pointer; }
+.deck.is-on .deck-track > li:not(.is-past):not(.is-far):not(.is-peek) { cursor: default; }
 .deck.is-on .deck-track > li.is-past {
   transform: rotateY(-105deg);
   opacity: 0;
@@ -1669,13 +1678,26 @@ details.more summary:hover { color: var(--ink); }
 @media (max-width: 899px) {
   .globe-nav.region-cards { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
   .globe-nav.region-cards .region-card { min-height: 140px; padding: 12px; }
-  .journal { display: block; }
-  .journal-globe { position: fixed; top: auto; right: 12px; bottom: 12px; width: 108px; padding: 0; z-index: 20; }
-  .journal-globe .globe-stage { width: 108px; border-radius: 50%; background: var(--bg); box-shadow: 0 4px 18px rgba(26, 25, 23, 0.2); }
+  .journal { display: flex; flex-direction: column; }
+  .journal-main { display: contents; }
+  .journal-main > .journal-hero,
+  .journal-main > .page-hero { order: 0; }
+  .journal-globe {
+    order: 1;
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: min(240px, 72vw);
+    margin: 8px auto 20px;
+    padding: 0;
+    z-index: auto;
+  }
+  .journal-globe .globe-stage { width: 100%; border-radius: 50%; background: var(--bg); }
   .journal-globe .map-credit { display: none; }
-  .journal-globe .globe-pin .pin-dot { width: 6px; height: 6px; }
+  .journal-globe .globe-pin .pin-dot { width: 8px; height: 8px; }
   .page-travel.page-journal .journal-globe .globe-pin .pin-name { display: none; }
-  .page-journal .site-footer { padding-bottom: 136px; }
+  .journal-main > * { order: 2; }
   .flip-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .flip-face { padding: 10px; }
 }
@@ -1988,6 +2010,10 @@ details.more summary:hover { color: var(--ink); }
   margin: 0;
   transition: opacity .25s ease-out;
 }
+.hub-card-slot .place-card[hidden],
+.hub-card-slot .region-card[hidden] {
+  display: none;
+}
 .hub-card-slot .place-card { box-shadow: 0 10px 28px rgba(26, 25, 23, 0.08); }
 .hub-card-slot .place-card.is-on,
 .hub-card-slot .region-card.is-on {
@@ -2129,10 +2155,10 @@ details.more summary:hover { color: var(--ink); }
   }
   .page-hub .globe-block[data-layout="split"] .hub-col { display: contents; }
   .page-hub .globe-block[data-layout="split"] .hub-head { order: 0; }
-  .page-hub .globe-block[data-layout="split"] .globe-pane { order: 1; }
-  .page-hub .globe-block[data-layout="split"] .hub-places { order: 2; }
-  .page-hub .globe-block[data-layout="split"] .hub-extra { order: 3; }
-  .page-hub .globe-block[data-layout="split"] .hub-card-slot { order: 4; }
+  .page-hub .globe-block[data-layout="split"] .hub-places { order: 1; }
+  .page-hub .globe-block[data-layout="split"] .hub-extra { order: 2; }
+  .page-hub .globe-block[data-layout="split"] .hub-card-slot { order: 3; }
+  .page-hub .globe-block[data-layout="split"] .globe-pane { order: 4; }
   .page-hub .globe-block[data-layout="split"] .globe-stage,
   .page-hub .globe-block[data-layout="split"] .globe-fallback .map-frame {
     width: min(58dvh, 86vw, 420px);
@@ -2163,3 +2189,58 @@ details.more summary:hover { color: var(--ink); }
   .hub-card-slot .place-card { padding: 12px 12px 36px; gap: 12px; }
   .pc-art { width: 68px; height: 68px; }
 }
+
+
+/* Top Back control on subpages and Recipes (not sticky) */
+.hub-back {
+  margin: 20px 0 6px;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.hub-back a {
+  color: var(--page-dark);
+  text-decoration: none;
+}
+.hub-back a:hover, .hub-back a:focus-visible { text-decoration: underline; }
+.page-journal .crumb { margin: 0 0 8px; }
+
+/* Labeled sibling list under the mini globe */
+.globe-siblings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 0;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.45;
+}
+.globe-siblings li { display: inline; }
+.globe-siblings li + li::before {
+  content: "·";
+  margin: 0 0.45em;
+  color: var(--grey);
+  font-weight: 400;
+}
+.globe-siblings a { color: var(--page-dark); text-decoration: none; }
+.globe-siblings a:hover, .globe-siblings a:focus-visible { text-decoration: underline; }
+.globe-siblings [aria-current="page"] { color: var(--ink); }
+
+/* Flat deck cards (no flip): main facts are visible */
+.deck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.deck-card h4 { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
+.deck-card p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+.deck-card .recipe-btn { align-self: flex-start; margin-top: 8px; }
+.flip-grid .deck-card { height: 100%; }
