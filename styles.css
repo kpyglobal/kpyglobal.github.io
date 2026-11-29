@@ -646,37 +646,37 @@ h1 {
 .globe-ui[hidden] { display: none; }
 
 @media (min-width: 900px) {
-  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]) {
+  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]):not([data-layout="split"]) {
     display: grid;
     grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
     gap: 8px 48px;
     align-items: center;
   }
-  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]) .globe-ui {
+  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]):not([data-layout="split"]) .globe-ui {
     grid-column: 1;
     grid-row: 1 / span 2;
     min-width: 0;
   }
-  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]) .globe-stage {
+  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]):not([data-layout="split"]) .globe-stage {
     margin: 0;
     width: 100%;
   }
-  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]) .globe-nav {
+  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]):not([data-layout="split"]) .globe-nav {
     grid-column: 2;
     grid-row: 1;
     justify-content: flex-start;
     margin-top: 0;
     align-self: end;
   }
-  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]) .globe-card {
+  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]):not([data-layout="split"]) .globe-card {
     grid-column: 2;
     grid-row: 2;
     margin: 8px 0 0;
     max-width: none;
     align-self: start;
   }
-  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]) .globe-ui .globe-hint { display: none; }
-  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]) .globe-ui .map-credit { text-align: left; }
+  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]):not([data-layout="split"]) .globe-ui .globe-hint { display: none; }
+  .globe-block.globe-on:not([data-layout="horizon"]):not([data-layout="hub"]):not([data-layout="split"]) .globe-ui .map-credit { text-align: left; }
 }
 
 
@@ -919,6 +919,57 @@ body.globe-ready .places--globe-source { display: none; }
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 0;
+}
+
+/* Research hub: same bottom globe as before, title and controls above, no page scroll at 1280x800 */
+.page-research.page-hub.globe-horizon .page-hero--horizon {
+  min-height: 0;
+  height: 100%;
+  justify-content: flex-start;
+  padding: 12px 24px 0;
+  padding-bottom: var(--horizon-h);
+  box-sizing: border-box;
+}
+.page-research.page-hub.globe-horizon #main > .page-hero--horizon { flex: 1; min-height: 0; }
+.page-research.page-hub.globe-horizon main { padding-bottom: 0; }
+.page-research.page-hub .hub-head {
+  padding: 4px 8px 0;
+}
+.page-research.page-hub .globe-block[data-layout="horizon"] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  position: relative;
+}
+.page-research.page-hub .globe-block[data-layout="horizon"] .globe-fallback {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--horizon-h);
+  margin: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+.page-research.page-hub .globe-block[data-layout="horizon"] .globe-fallback .map-frame {
+  height: 100%;
+}
+.page-research.page-hub .hub-mid {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 16px 12px;
+  box-sizing: border-box;
 }
 
 
@@ -1818,6 +1869,7 @@ details.more summary:hover { color: var(--ink); }
 
 
 /* ===== Research and Travel hubs ===== */
+/* Research and Travel hubs: no page scroll on a 1280x800 desktop. */
 .page-hub {
   display: flex;
   flex-direction: column;
@@ -1826,7 +1878,6 @@ details.more summary:hover { color: var(--ink); }
 }
 .page-hub .site-header { flex: none; position: relative; }
 .page-hub .site-footer { display: none; }
-.page-hub #main > .wrap { display: contents; }
 .page-hub #main > svg { display: none; }
 .page-hub #main {
   flex: 1;
@@ -1836,14 +1887,21 @@ details.more summary:hover { color: var(--ink); }
   flex-direction: column;
   position: relative;
 }
+.page-hub #main > .wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
 .hub-head {
   position: relative;
   z-index: 3;
   flex: none;
   text-align: center;
-  padding: 18px 36px 0;
-  pointer-events: none;
+  padding: 16px 8px 8px;
 }
+.page-travel.page-hub .hub-head { text-align: left; padding: 4px 0 8px; width: 100%; }
 .hub-head .kicker { margin: 0 0 6px; }
 .hub-head h1 {
   font-family: var(--serif);
@@ -1859,81 +1917,80 @@ details.more summary:hover { color: var(--ink); }
   font-size: 1.05rem;
   line-height: 1.45;
 }
+.page-travel.page-hub .hub-head .lede { margin-left: 0; }
 .hub-head a { pointer-events: auto; }
+.hub-head .tc-links { margin: 8px 0 0; }
 
-.page-hub .globe-block[data-layout="hub"] {
+/* Travel hub: controls on the left, big globe on the right */
+.page-hub .globe-block[data-layout="split"] {
   flex: 1;
   min-height: 0;
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.15fr);
+  gap: 16px 40px;
+  align-items: stretch;
   margin: 0;
-  display: block;
+  padding: 8px 0 16px;
 }
-.page-hub .globe-block[data-layout="hub"] .globe-fallback,
-.page-hub .globe-block[data-layout="hub"].globe-on .globe-ui {
-  position: absolute;
-  inset: 0;
+.page-hub .globe-block[data-layout="split"] .hub-col {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.page-hub .globe-block[data-layout="split"] .globe-pane {
+  grid-column: 2;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 0 12px;
 }
-.page-hub .globe-block[data-layout="hub"].globe-on .globe-fallback { display: none; }
-.page-hub .globe-block[data-layout="hub"] .globe-stage {
-  width: min(70dvh, 58vw, 640px);
-  max-width: calc(100% - 48px);
+.page-hub .globe-block[data-layout="split"].globe-on .globe-fallback { display: none; }
+.page-hub .globe-block[data-layout="split"] .globe-stage,
+.page-hub .globe-block[data-layout="split"] .globe-fallback .map-frame {
+  width: min(calc(100dvh - 120px), 48vw, 640px);
+  max-width: 100%;
+  max-height: 100%;
   aspect-ratio: 1;
-  border-radius: 50%;
-}
-.page-hub .globe-block[data-layout="hub"] .globe-fallback .map-frame {
-  width: min(70dvh, 58vw, 640px);
-  max-width: calc(100% - 48px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
   margin: 0 auto;
+  border-radius: 50%;
 }
-.page-hub .globe-block[data-layout="hub"] .map-credit {
-  position: absolute;
-  right: 16px;
-  bottom: 8px;
-  margin: 0;
-  text-align: right;
+.page-hub .globe-block[data-layout="split"] .globe-fallback .map-frame { overflow: hidden; }
+.page-hub .globe-block[data-layout="split"] .map-credit {
+  margin: 8px 0 0;
+  text-align: center;
   font-size: 0.7rem;
   color: var(--grey);
 }
-.page-hub .globe-block[data-layout="hub"] .globe-ui .globe-hint { display: none; }
+.page-hub .globe-block[data-layout="split"] .globe-ui .globe-hint { display: none; }
 
-.hub-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 96px 24px 24px;
-  pointer-events: none;
-  box-sizing: border-box;
-}
 .hub-card-slot,
 .hub-places,
 .hub-extra { pointer-events: auto; }
 .hub-card-slot {
-  width: min(540px, 92%);
+  width: min(540px, 100%);
   min-height: 128px;
   display: grid;
 }
-.hub-card-slot .place-card {
+.page-travel.page-hub .hub-card-slot {
+  width: 100%;
+  max-width: 380px;
+  min-height: 200px;
+}
+.hub-card-slot .place-card,
+.hub-card-slot .region-card {
   grid-area: 1 / 1;
   opacity: 0;
   pointer-events: none;
   margin: 0;
-  box-shadow: 0 10px 28px rgba(26, 25, 23, 0.08);
   transition: opacity .25s ease-out;
 }
-.hub-card-slot .place-card.is-on {
+.hub-card-slot .place-card { box-shadow: 0 10px 28px rgba(26, 25, 23, 0.08); }
+.hub-card-slot .place-card.is-on,
+.hub-card-slot .region-card.is-on {
   opacity: 1;
   pointer-events: auto;
 }
@@ -1947,6 +2004,28 @@ details.more summary:hover { color: var(--ink); }
   object-fit: cover;
 }
 
+/* Hover preview uses the same watercolor region-card look as the previous Travel page */
+.hub-card-slot .region-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: 200px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.25;
+  font-size: 1rem;
+  box-shadow: 0 10px 28px rgba(26, 25, 23, 0.08);
+}
+.hub-card-slot .region-card:hover,
+.hub-card-slot .region-card[aria-current="true"] { border-color: var(--page); }
+
 .hub-places {
   display: flex;
   flex-wrap: wrap;
@@ -1954,11 +2033,12 @@ details.more summary:hover { color: var(--ink); }
   gap: 8px;
   margin: 0;
 }
+.page-travel.page-hub .hub-places { justify-content: flex-start; }
 .hub-places--grid {
   display: grid;
   grid-template-columns: repeat(3, max-content);
   gap: 8px 10px;
-  justify-content: center;
+  justify-content: start;
 }
 .hub-places.globe-nav { margin: 0; }
 .page-hub .hub-places.globe-nav a.hub-btn,
@@ -1988,10 +2068,8 @@ details.more summary:hover { color: var(--ink); }
   border-color: var(--page-dark);
   color: #fff;
 }
-.hub-extra {
-  margin: 0;
-  text-align: center;
-}
+.hub-extra { margin: 0; text-align: center; }
+.page-travel.page-hub .hub-extra { text-align: left; }
 .hub-btn--recipes {
   background: transparent;
   border-color: var(--page-dark);
@@ -2006,6 +2084,7 @@ details.more summary:hover { color: var(--ink); }
 
 .page-research main a.place-card,
 .page-travel main a.place-card,
+.page-travel main a.region-card,
 .page-research main a.hub-btn,
 .page-travel main a.hub-btn { color: var(--ink); }
 .page-research main a.hub-btn:hover,
@@ -2034,12 +2113,31 @@ details.more summary:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .hub-card-slot .place-card,
+  .hub-card-slot .region-card,
   .hub-btn { transition: none; }
 }
 
 @media (max-width: 899px) {
   .recipe-grid { grid-template-columns: 1fr; }
   .hub-places--grid { grid-template-columns: repeat(2, max-content); }
+  .page-hub .globe-block[data-layout="split"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+  .page-hub .globe-block[data-layout="split"] .hub-col { display: contents; }
+  .page-hub .globe-block[data-layout="split"] .hub-head { order: 0; }
+  .page-hub .globe-block[data-layout="split"] .globe-pane { order: 1; }
+  .page-hub .globe-block[data-layout="split"] .hub-places { order: 2; }
+  .page-hub .globe-block[data-layout="split"] .hub-extra { order: 3; }
+  .page-hub .globe-block[data-layout="split"] .hub-card-slot { order: 4; }
+  .page-hub .globe-block[data-layout="split"] .globe-stage,
+  .page-hub .globe-block[data-layout="split"] .globe-fallback .map-frame {
+    width: min(58dvh, 86vw, 420px);
+  }
+  .page-travel.page-hub .hub-card-slot { max-width: none; }
 }
 
 @media (max-width: 699px) {
@@ -2052,17 +2150,16 @@ details.more summary:hover { color: var(--ink); }
     overflow: visible;
     min-height: calc(100dvh - 72px);
   }
-  .hub-head { padding: 14px 20px 0; }
-  .hub-overlay { padding: 80px 16px 20px; gap: 12px; }
-  .page-hub .globe-block[data-layout="hub"] .globe-stage,
-  .page-hub .globe-block[data-layout="hub"] .globe-fallback .map-frame {
-    width: min(58dvh, 86vw, 420px);
+  .page-hub .site-footer { display: block; }
+  .hub-head { padding: 14px 0 0; }
+  .page-research.page-hub.globe-horizon .page-hero--horizon {
+    height: auto;
+    min-height: calc(100dvh - 64px);
+    padding-top: 12px;
   }
+  .page-research.page-hub .hub-mid { justify-content: flex-start; padding-top: 12px; }
   .hub-card-slot { min-height: 116px; }
+  .page-travel.page-hub .hub-card-slot { min-height: 168px; }
   .hub-card-slot .place-card { padding: 12px 12px 36px; gap: 12px; }
   .pc-art { width: 68px; height: 68px; }
-}
-
-@media (max-width: 1280px) and (min-height: 700px) {
-  /* keep desktop hubs tight; no extra rule needed */
 }

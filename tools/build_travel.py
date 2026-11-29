@@ -519,6 +519,16 @@ def region_of_dish(slug):
             return r
     return None
 
+def region_stat(r):
+    ncountry = len(r["visited"].split())
+    nd = len(r["dishes"])
+    unit = "places" if r["slug"] == "southeast-asia" and ncountry != 1 else (
+        "country" if ncountry == 1 else "countries")
+    stat = f'{ncountry} {unit}'
+    if nd:
+        stat += f' · {nd} {"dish" if nd == 1 else "dishes"}'
+    return stat
+
 def mainpage():
     allv = " ".join(r["visited"] for r in REGIONS)
     preview_cards = []
@@ -527,20 +537,16 @@ def mainpage():
     for r in REGIONS:
         h = HUB[r["slug"]]
         preview_cards.append(
-            '        <a class="place-card" id="{slug}" href="travel/{slug}.html" data-goto="{slug}" hidden>\n'
-            '          <span class="pc-art has-img vt-art" style="view-transition-name: art-{slug}"><img src="{img}" alt="" width="80" height="80" decoding="async"></span>\n'
-            '          <span class="pc-body">\n'
-            '            <span class="kicker">{button}</span>\n'
-            '            <span class="pc-title">{title}</span>\n'
-            '            <span class="pc-text">{line}</span>\n'
-            '          </span>\n'
-            '          <span class="cue" aria-hidden="true">Open \u2192</span>\n'
+            '        <a class="region-card" id="{slug}" href="travel/{slug}.html" data-goto="{slug}" hidden>\n'
+            '          {art}\n'
+            '          <span class="cue" aria-hidden="true">Open →</span>\n'
+            '          <span class="region-name">{name}</span>\n'
+            '          <span class="region-stat">{stat}</span>\n'
             '        </a>'.format(
                 slug=r["slug"],
-                img=preview_src(r, ""),
-                button=e(h["button"]),
-                title=e(h["title"]),
-                line=e(h["line"]),
+                art=vt_img(r, "", "region-art"),
+                name=e(r["en"]),
+                stat=e(region_stat(r)),
             )
         )
         buttons.append(
@@ -555,38 +561,40 @@ def mainpage():
             )
         )
     main = (
-        '\n  <div class="hub-head">\n'
-        '    <p class="kicker">Travel &amp; Chef</p>\n'
-        '    <h1>Travel &amp; Chef</h1>\n'
-        '    <p class="lede">16 countries and regions, and the dishes I cook from them.</p>\n'
-        '  </div>\n'
-        '\n'
-        '  <div class="globe-block globe-block--travel" data-globe data-layout="hub" data-navigate data-lon="121" data-lat="23.7" data-duration="250" data-visited="{allv}">\n'
-        '    <figure class="map-hero globe-fallback">\n'
-        '      <div class="map-frame">\n'
-        '        <img src="images/travel-map.svg" width="640" height="640" alt="Countries Kristen has visited, shown on a globe">\n'
-        '      </div>\n'
-        '      <figcaption class="map-credit">Map data: Natural Earth</figcaption>\n'
-        '    </figure>\n'
-        '    <div class="globe-ui" hidden>\n'
-        '      <div class="globe-stage">\n'
-        '        <canvas class="globe-canvas" role="img" aria-label="Globe of places I have visited. Hover a region, or drag to turn."></canvas>\n'
-        '        <div class="globe-pins"></div>\n'
-        '      </div>\n'
-        '      <p class="map-credit">Map data: Natural Earth</p>\n'
-        '    </div>\n'
-        '    <div class="hub-overlay">\n'
-        '      <div class="hub-card-slot" aria-live="polite">\n'
-        '{cards}\n'
+        '\n  <div class="globe-block globe-block--travel" data-globe data-layout="split" data-hub data-lon="121" data-lat="23.7" data-duration="250" data-visited="{allv}">\n'
+        '    <div class="hub-col">\n'
+        '      <div class="hub-head">\n'
+        '        <p class="kicker">Travel &amp; Chef</p>\n'
+        '        <h1>Travel &amp; Chef <span class="tc-sub">See the world through nutrition</span></h1>\n'
+        '        <p class="lede">16 countries and regions, and the dishes I cook from them.</p>\n'
+        '        <p class="tc-links"><a href="{fb}">Fan page</a></p>\n'
         '      </div>\n'
         '      <nav class="globe-nav hub-places hub-places--grid" aria-label="Regions">\n'
         '{buttons}\n'
         '{pins}\n'
         '      </nav>\n'
         '      <p class="hub-extra"><a class="hub-btn hub-btn--recipes" href="travel/recipes.html">Recipes</a></p>\n'
+        '      <div class="hub-card-slot" aria-live="polite">\n'
+        '{cards}\n'
+        '      </div>\n'
+        '    </div>\n'
+        '    <div class="globe-pane">\n'
+        '      <figure class="map-hero globe-fallback">\n'
+        '        <div class="map-frame">\n'
+        '          <img src="images/travel-map.svg" width="640" height="640" alt="Countries Kristen has visited, shown on a globe">\n'
+        '        </div>\n'
+        '        <figcaption class="map-credit">Map data: Natural Earth</figcaption>\n'
+        '      </figure>\n'
+        '      <div class="globe-ui" hidden>\n'
+        '        <div class="globe-stage">\n'
+        '          <canvas class="globe-canvas" role="img" aria-label="Globe of places I have visited. Hover a region, or drag to turn."></canvas>\n'
+        '          <div class="globe-pins"></div>\n'
+        '        </div>\n'
+        '        <p class="map-credit">Map data: Natural Earth</p>\n'
+        '      </div>\n'
         '    </div>\n'
         '  </div>\n'
-    ).format(allv=allv, cards="\n".join(preview_cards), buttons="\n".join(buttons), pins="\n".join(pins))
+        ).format(allv=allv, fb=FB, cards="\n".join(preview_cards), buttons="\n".join(buttons), pins="\n".join(pins))
     return page("", "Travel &amp; Chef", "Travel and kitchen: see the world through nutrition.", "page-travel page-hub", main,
                 '<script src="js/nav.js" defer></script>\n<script src="js/globe.js" defer></script>\n<script src="js/hub.js" defer></script>')
 

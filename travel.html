@@ -63,82 +63,13 @@
 </svg>
   <div class="wrap">
 
-  <div class="hub-head">
-    <p class="kicker">Travel &amp; Chef</p>
-    <h1>Travel &amp; Chef</h1>
-    <p class="lede">16 countries and regions, and the dishes I cook from them.</p>
-  </div>
-
-  <div class="globe-block globe-block--travel" data-globe data-layout="hub" data-navigate data-lon="121" data-lat="23.7" data-duration="250" data-visited="TWN JPN KOR HKG THA SGP MYS IND CHE GBR ISL USA CAN AUS NZL PLW">
-    <figure class="map-hero globe-fallback">
-      <div class="map-frame">
-        <img src="images/travel-map.svg" width="640" height="640" alt="Countries Kristen has visited, shown on a globe">
-      </div>
-      <figcaption class="map-credit">Map data: Natural Earth</figcaption>
-    </figure>
-    <div class="globe-ui" hidden>
-      <div class="globe-stage">
-        <canvas class="globe-canvas" role="img" aria-label="Globe of places I have visited. Hover a region, or drag to turn."></canvas>
-        <div class="globe-pins"></div>
-      </div>
-      <p class="map-credit">Map data: Natural Earth</p>
-    </div>
-    <div class="hub-overlay">
-      <div class="hub-card-slot" aria-live="polite">
-        <a class="place-card" id="taiwan" href="travel/taiwan.html" data-goto="taiwan" hidden>
-          <span class="pc-art has-img vt-art" style="view-transition-name: art-taiwan"><img src="images/chef/chef_lu-rou-fan.webp" alt="" width="80" height="80" decoding="async"></span>
-          <span class="pc-body">
-            <span class="kicker">Taiwan</span>
-            <span class="pc-title">Home cooking from the island</span>
-            <span class="pc-text">Far from home, I cook its street food from memory.</span>
-          </span>
-          <span class="cue" aria-hidden="true">Open →</span>
-        </a>
-        <a class="place-card" id="japan-korea" href="travel/japan-korea.html" data-goto="japan-korea" hidden>
-          <span class="pc-art has-img vt-art" style="view-transition-name: art-japan-korea"><img src="images/chef/chef_japchae.webp" alt="" width="80" height="80" decoding="async"></span>
-          <span class="pc-body">
-            <span class="kicker">Japan &amp; Korea</span>
-            <span class="pc-title">From Hokkaido to Seoul, then weeknight Korean dishes</span>
-            <span class="pc-text">Japan many times since 2010, and Korea in summer and in ski season.</span>
-          </span>
-          <span class="cue" aria-hidden="true">Open →</span>
-        </a>
-        <a class="place-card" id="southeast-asia" href="travel/southeast-asia.html" data-goto="southeast-asia" hidden>
-          <span class="pc-art has-img vt-art" style="view-transition-name: art-southeast-asia"><img src="images/chef/chef_mango-pomelo-sago.webp" alt="" width="80" height="80" decoding="async"></span>
-          <span class="pc-body">
-            <span class="kicker">Southeast Asia</span>
-            <span class="pc-title">Street food, a cooking school, and field research</span>
-            <span class="pc-text">Hong Kong, a Bangkok cooking school, and field research in Bengaluru.</span>
-          </span>
-          <span class="cue" aria-hidden="true">Open →</span>
-        </a>
-        <a class="place-card" id="europe" href="travel/europe.html" data-goto="europe" hidden>
-          <span class="pc-art has-img vt-art" style="view-transition-name: art-europe"><img src="images/chef/chef_paella.webp" alt="" width="80" height="80" decoding="async"></span>
-          <span class="pc-body">
-            <span class="kicker">Europe</span>
-            <span class="pc-title">Alps, Iceland, and a Mediterranean kitchen</span>
-            <span class="pc-text">Spain and Italy so far only in my kitchen, through paella, risotto and a lazy frittata.</span>
-          </span>
-          <span class="cue" aria-hidden="true">Open →</span>
-        </a>
-        <a class="place-card" id="north-america" href="travel/north-america.html" data-goto="north-america" hidden>
-          <span class="pc-art has-img vt-art" style="view-transition-name: art-north-america"><img src="images/chef/chef_rose-apple-pie.webp" alt="" width="80" height="80" decoding="async"></span>
-          <span class="pc-body">
-            <span class="kicker">North America</span>
-            <span class="pc-title">Home since 2018</span>
-            <span class="pc-text">Oregon, then Washington, now Texas, with weekends in parks, ski slopes and the coast.</span>
-          </span>
-          <span class="cue" aria-hidden="true">Open →</span>
-        </a>
-        <a class="place-card" id="oceania" href="travel/oceania.html" data-goto="oceania" hidden>
-          <span class="pc-art has-img vt-art" style="view-transition-name: art-oceania"><img src="images/travel/travel_sydney.webp" alt="" width="80" height="80" decoding="async"></span>
-          <span class="pc-body">
-            <span class="kicker">Oceania</span>
-            <span class="pc-title">Beaches, reefs, and the South Island</span>
-            <span class="pc-text">Australia, the South Island of New Zealand, and the sea in Palau.</span>
-          </span>
-          <span class="cue" aria-hidden="true">Open →</span>
-        </a>
+  <div class="globe-block globe-block--travel" data-globe data-layout="split" data-hub data-lon="121" data-lat="23.7" data-duration="250" data-visited="TWN JPN KOR HKG THA SGP MYS IND CHE GBR ISL USA CAN AUS NZL PLW">
+    <div class="hub-col">
+      <div class="hub-head">
+        <p class="kicker">Travel &amp; Chef</p>
+        <h1>Travel &amp; Chef <span class="tc-sub">See the world through nutrition</span></h1>
+        <p class="lede">16 countries and regions, and the dishes I cook from them.</p>
+        <p class="tc-links"><a href="https://www.facebook.com/kristenyangnutritionaltravel">Fan page</a></p>
       </div>
       <nav class="globe-nav hub-places hub-places--grid" aria-label="Regions">
         <a class="hub-btn" href="travel/taiwan.html" data-pin="none" data-place="taiwan" data-lon="121" data-lat="23.7" data-iso="TWN">Taiwan</a>
@@ -167,6 +98,59 @@
         <a class="visually-hidden" href="travel/oceania.html" data-place="pin-palau" data-lon="134.5" data-lat="7.5" data-iso="PLW">Palau</a>
       </nav>
       <p class="hub-extra"><a class="hub-btn hub-btn--recipes" href="travel/recipes.html">Recipes</a></p>
+      <div class="hub-card-slot" aria-live="polite">
+        <a class="region-card" id="taiwan" href="travel/taiwan.html" data-goto="taiwan" hidden>
+          <span class="region-art has-img vt-art" style="view-transition-name: art-taiwan"><img src="images/chef/chef_lu-rou-fan.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span>
+          <span class="cue" aria-hidden="true">Open →</span>
+          <span class="region-name">Taiwan</span>
+          <span class="region-stat">1 country · 6 dishes</span>
+        </a>
+        <a class="region-card" id="japan-korea" href="travel/japan-korea.html" data-goto="japan-korea" hidden>
+          <span class="region-art has-img vt-art" style="view-transition-name: art-japan-korea"><img src="images/chef/chef_japchae.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span>
+          <span class="cue" aria-hidden="true">Open →</span>
+          <span class="region-name">Japan and Korea</span>
+          <span class="region-stat">2 countries · 5 dishes</span>
+        </a>
+        <a class="region-card" id="southeast-asia" href="travel/southeast-asia.html" data-goto="southeast-asia" hidden>
+          <span class="region-art has-img vt-art" style="view-transition-name: art-southeast-asia"><img src="images/chef/chef_mango-pomelo-sago.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span>
+          <span class="cue" aria-hidden="true">Open →</span>
+          <span class="region-name">Southeast Asia, Hong Kong and India</span>
+          <span class="region-stat">5 places · 1 dish</span>
+        </a>
+        <a class="region-card" id="europe" href="travel/europe.html" data-goto="europe" hidden>
+          <span class="region-art has-img vt-art" style="view-transition-name: art-europe"><img src="images/chef/chef_paella.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span>
+          <span class="cue" aria-hidden="true">Open →</span>
+          <span class="region-name">Europe and the Mediterranean kitchen</span>
+          <span class="region-stat">3 countries · 3 dishes</span>
+        </a>
+        <a class="region-card" id="north-america" href="travel/north-america.html" data-goto="north-america" hidden>
+          <span class="region-art has-img vt-art" style="view-transition-name: art-north-america"><img src="images/chef/chef_rose-apple-pie.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span>
+          <span class="cue" aria-hidden="true">Open →</span>
+          <span class="region-name">North America</span>
+          <span class="region-stat">2 countries · 1 dish</span>
+        </a>
+        <a class="region-card" id="oceania" href="travel/oceania.html" data-goto="oceania" hidden>
+          <span class="region-art has-img vt-art" style="view-transition-name: art-oceania"><img src="images/travel/travel_sydney.webp" alt="" width="800" height="800" decoding="async" loading="lazy"></span>
+          <span class="cue" aria-hidden="true">Open →</span>
+          <span class="region-name">Oceania</span>
+          <span class="region-stat">3 countries</span>
+        </a>
+      </div>
+    </div>
+    <div class="globe-pane">
+      <figure class="map-hero globe-fallback">
+        <div class="map-frame">
+          <img src="images/travel-map.svg" width="640" height="640" alt="Countries Kristen has visited, shown on a globe">
+        </div>
+        <figcaption class="map-credit">Map data: Natural Earth</figcaption>
+      </figure>
+      <div class="globe-ui" hidden>
+        <div class="globe-stage">
+          <canvas class="globe-canvas" role="img" aria-label="Globe of places I have visited. Hover a region, or drag to turn."></canvas>
+          <div class="globe-pins"></div>
+        </div>
+        <p class="map-credit">Map data: Natural Earth</p>
+      </div>
     </div>
   </div>
 

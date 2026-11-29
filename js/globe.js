@@ -274,9 +274,10 @@
 
     var isHorizon = block.getAttribute("data-layout") === "horizon";
     var isHub = block.getAttribute("data-layout") === "hub";
+    var isSplit = block.getAttribute("data-layout") === "split";
     var duration = parseFloat(block.getAttribute("data-duration"));
     if (!duration) duration = 250;
-    var navigate = isHorizon || isHub || block.hasAttribute("data-navigate");
+    var navigate = isHorizon || isHub || isSplit || block.hasAttribute("data-navigate");
     var places = parsePlaces(nav);
     var homeLon = parseFloat(block.getAttribute("data-lon")) || 0;
     var homeLat = parseFloat(block.getAttribute("data-lat")) || 0;
@@ -295,7 +296,7 @@
     var dpr = 1;
     var horizon = null;
     var dockVisible = true;
-    var lockDock = false;
+    var lockDock = document.body.classList.contains("page-hub");
     var didAim = false;
     /* Optional: data-visited="USA JPN ..." fills those countries in the page colour. */
     var visited = {};
@@ -313,8 +314,15 @@
       return Math.asin(y) * 180 / Math.PI;
     }
 
+    /* Optional data-aim-offset tilts the view (degrees south) if a card covers the globe.
+       Horizon and split hubs keep the place in the visible globe, so this is 0 by default. */
+    function hubOffset() {
+      var custom = parseFloat(block.getAttribute("data-aim-offset"));
+      return isNaN(custom) ? 0 : custom;
+    }
+
     function aim(lon, lat) {
-      return { lon: lon, lat: lat - capOffset() };
+      return { lon: lon, lat: lat - capOffset() - hubOffset() };
     }
 
     var aimed = aim(homeLon, homeLat);
@@ -547,11 +555,16 @@
     function rotateTo(lon, lat, instant, done, dur) {
       stopAnim();
       var ms = dur != null ? dur : duration;
+      function finish() {
+        block.classList.remove("is-turning");
+        if (done) done();
+      }
+      block.classList.add("is-turning");
       if (instant || REDUCE.matches) {
         rotLon = lon;
         rotLat = lat;
         draw();
-        if (done) done();
+        finish();
         return;
       }
       var x0 = rotLon;
@@ -566,7 +579,7 @@
         if (t < 1) anim = requestAnimationFrame(step);
         else {
           anim = 0;
-          if (done) done();
+          finish();
         }
       }
       anim = requestAnimationFrame(step);

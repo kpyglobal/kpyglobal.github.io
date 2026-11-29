@@ -17,7 +17,7 @@
 {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}]}
 </script>
 </head>
-<body class="page-research page-hub">
+<body class="page-research page-hub globe-horizon">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,13 +44,14 @@
 </header>
 
 <main id="main">
-  <div class="hub-head">
+  <section class="page-hero page-hero--horizon">
+  <div class="hub-head page-copy">
     <p class="kicker">Research &amp; Education</p>
     <h1><span class="underlined">Research &amp; Education<svg class="name-underline" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M3 10c28-6 55 7 90 2 30-4 62-5 96 3 6 1.4 8 2 11 1"/></svg></span></h1>
     <p class="lede">Different places, one question: how can locally sourced, culturally grounded nutrition reach the children and communities who need it most?</p>
   </div>
 
-  <div class="globe-block" data-globe data-layout="hub" data-navigate data-lon="77.59" data-lat="12.97" data-duration="250" data-visited="IND TWN USA">
+  <div class="globe-block" data-globe data-layout="horizon" data-hub data-lon="77.59" data-lat="12.97" data-duration="250" data-visited="IND TWN USA" aria-label="Research places on the globe">
     <figure class="map-hero globe-fallback">
         <div class="map-frame">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="-9615567.8 -6676325.7 25609301.1 8002271.5" role="img" aria-labelledby="map-title">
@@ -151,8 +152,13 @@
       </div>
       <p class="map-credit">Map data: Natural Earth</p>
     </div>
-    <div class="hub-overlay">
-      <div class="hub-card-slot" aria-live="polite">
+    <div class="hub-mid">
+          <nav class="globe-nav hub-places" aria-label="Research places">
+        <a class="hub-btn" href="research-india.html" data-place="india" data-lon="77.59" data-lat="12.97" data-iso="IND">India</a>
+        <a class="hub-btn" href="research-taiwan.html" data-place="taiwan" data-lon="120.96" data-lat="23.70" data-iso="TWN">Taiwan</a>
+        <a class="hub-btn" href="research-usa.html" data-place="usa" data-lon="-97.74" data-lat="30.27" data-iso="USA">United States</a>
+      </nav>
+          <div class="hub-card-slot" aria-live="polite">
         <a class="place-card" id="india" href="research-india.html" data-goto="india" hidden>
           <span class="pc-art vt-art" style="view-transition-name: art-india"><img src="images/research/india.svg" alt="" width="80" height="80" decoding="async"></span>
           <span class="pc-body">
@@ -181,13 +187,9 @@
           <span class="cue" aria-hidden="true">Open →</span>
         </a>
       </div>
-      <nav class="globe-nav hub-places" aria-label="Research places">
-        <a class="hub-btn" href="research-india.html" data-place="india" data-lon="77.59" data-lat="12.97" data-iso="IND">India</a>
-        <a class="hub-btn" href="research-taiwan.html" data-place="taiwan" data-lon="120.96" data-lat="23.70" data-iso="TWN">Taiwan</a>
-        <a class="hub-btn" href="research-usa.html" data-place="usa" data-lon="-97.74" data-lat="30.27" data-iso="USA">United States</a>
-      </nav>
-    </div>
+        </div>
   </div>
+  </section>
 </main>
 
 <footer class="site-footer">

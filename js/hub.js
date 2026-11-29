@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var block = document.querySelector("[data-globe][data-layout='hub']");
+  var block = document.querySelector("[data-globe][data-hub]");
   if (!block) return;
 
   var buttons = Array.prototype.slice.call(block.querySelectorAll(".hub-btn[data-place]"));
@@ -11,7 +11,7 @@
   var slot = block.querySelector(".hub-card-slot");
   var cards = {};
   if (slot) {
-    Array.prototype.forEach.call(slot.querySelectorAll(".place-card"), function (card) {
+    Array.prototype.forEach.call(slot.querySelectorAll(".place-card, .region-card"), function (card) {
       if (card.id) cards[card.id] = card;
     });
   }
