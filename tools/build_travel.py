@@ -229,6 +229,7 @@ def page(pre, title, desc, body_class, main, scripts):
 <script type="speculationrules">
 {{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"*.pdf"}}}}]}},"eagerness":"moderate"}}],"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"*.pdf"}}}}]}},"eagerness":"moderate"}}]}}
 </script>
+<script src="{pre}js/vt.js"></script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>

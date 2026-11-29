@@ -1746,6 +1746,14 @@ details.more summary:hover { color: var(--ink); }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .01s; }
 }
 
+/* Subpage chips: no element morph, only the 250ms root fade. */
+html:active-view-transition-type(sub-to-sub) .vt-art,
+html:active-view-transition-type(sub-to-sub) .globe-stage,
+html:active-view-transition-type(sub-to-sub) .globe-block:not(.globe-on) .globe-fallback .map-frame,
+html:active-view-transition-type(sub-to-sub) .globe-block.globe-on .globe-stage {
+  view-transition-name: none !important;
+}
+
 /* Focus: one clear ring everywhere */
 :focus-visible { outline: 3px solid var(--page-dark, var(--teal-dark)); outline-offset: 3px; border-radius: 6px; }
 
