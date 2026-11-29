@@ -1,4 +1,4 @@
-"""Builds the Travel & Chef pages in draft/: travel.html, travel/<region>.html, chef.html (redirect).
+"""Builds the Travel & Chef pages in draft/: travel.html, travel/<region>.html, travel/recipes.html, chef.html (redirect).
 Data: draft/chef/recipes.json (dishes + simplified recipes) and REGIONS below
 (facts from refs/facebook/travel-history.md, recipes-raw.md, fanpage/index.md).
 Run: python3 build_travel.py"""
@@ -206,7 +206,6 @@ def header(pre, current=True):
       <a href="{pre}about.html">About</a>
       <a href="{pre}research.html">Research &amp; Education</a>
       <a href="{pre}travel.html"{cur}>Travel &amp; Chef</a>
-      <a href="{pre}files/CV_Yang.pdf" download="CV_Yang.pdf">CV</a>
     </nav>
   </div>
 </header>'''
@@ -449,6 +448,7 @@ def subpage(i, r):
           <h2 id="kitchen-h" class="journal-h">Kitchen</h2>
 {deck("Kitchen", dish_html, len(dishes) + len(reps), "flip-grid--dish")}
         </section>
+        <p class="note"><a href="recipes.html">All recipes</a></p>
         </div>
 
         <section aria-labelledby="notes-h">
@@ -480,56 +480,182 @@ def subpage(i, r):
     return page(pre, f'{r["en"]} · Travel &amp; Chef', r["overview"], "page-travel page-journal", main,
                 f'<script src="{pre}js/nav.js" defer></script>\n<script src="{pre}js/globe.js" defer></script>\n<script src="{pre}js/travel.js" defer></script>')
 
+HUB = {
+    "taiwan": dict(
+        button="Taiwan",
+        title="Home cooking from the island",
+        line="Far from home, I cook its street food from memory.",
+    ),
+    "japan-korea": dict(
+        button="Japan & Korea",
+        title="From Hokkaido to Seoul, then weeknight Korean dishes",
+        line="Japan many times since 2010, and Korea in summer and in ski season.",
+    ),
+    "southeast-asia": dict(
+        button="Southeast Asia",
+        title="Street food, a cooking school, and field research",
+        line="Hong Kong, a Bangkok cooking school, and field research in Bengaluru.",
+    ),
+    "europe": dict(
+        button="Europe",
+        title="Alps, Iceland, and a Mediterranean kitchen",
+        line="Spain and Italy so far only in my kitchen, through paella, risotto and a lazy frittata.",
+    ),
+    "north-america": dict(
+        button="North America",
+        title="Home since 2018",
+        line="Oregon, then Washington, now Texas, with weekends in parks, ski slopes and the coast.",
+    ),
+    "oceania": dict(
+        button="Oceania",
+        title="Beaches, reefs, and the South Island",
+        line="Australia, the South Island of New Zealand, and the sea in Palau.",
+    ),
+}
+
+def region_of_dish(slug):
+    for r in REGIONS:
+        if slug in r["dishes"]:
+            return r
+    return None
+
 def mainpage():
     allv = " ".join(r["visited"] for r in REGIONS)
-    cards = []
+    preview_cards = []
+    buttons = []
+    pins = []
     for r in REGIONS:
-        ncountry = len(r["visited"].split())
-        nd = len(r["dishes"])
-        stat = f'{ncountry} {"country" if ncountry == 1 else "countries"}' + (f' · {nd} {"dish" if nd == 1 else "dishes"}' if nd else '')
-        if r["slug"] == "southeast-asia": stat = stat.replace("countries", "places")
-        cards.append(f'''          <a class="region-card" href="travel/{r["slug"]}.html" data-pin="none" data-place="{r["slug"]}" data-lon="{r["lon"]}" data-lat="{r["lat"]}" data-iso="{r["iso"]}">
-            {vt_img(r, "", "region-art")}
-            <span class="cue" aria-hidden="true">Open →</span>
-            <span class="region-name">{e(r["en"])}</span>
-            <span class="region-stat">{stat}</span>
-          </a>''')
+        h = HUB[r["slug"]]
+        preview_cards.append(
+            '        <a class="place-card" id="{slug}" href="travel/{slug}.html" data-goto="{slug}" hidden>\n'
+            '          <span class="pc-art has-img vt-art" style="view-transition-name: art-{slug}"><img src="{img}" alt="" width="80" height="80" decoding="async"></span>\n'
+            '          <span class="pc-body">\n'
+            '            <span class="kicker">{button}</span>\n'
+            '            <span class="pc-title">{title}</span>\n'
+            '            <span class="pc-text">{line}</span>\n'
+            '          </span>\n'
+            '          <span class="cue" aria-hidden="true">Open \u2192</span>\n'
+            '        </a>'.format(
+                slug=r["slug"],
+                img=preview_src(r, ""),
+                button=e(h["button"]),
+                title=e(h["title"]),
+                line=e(h["line"]),
+            )
+        )
+        buttons.append(
+            '        <a class="hub-btn" href="travel/{slug}.html" data-pin="none" data-place="{slug}" data-lon="{lon}" data-lat="{lat}" data-iso="{iso}">{button}</a>'.format(
+                slug=r["slug"], lon=r["lon"], lat=r["lat"], iso=r["iso"], button=e(h["button"])
+            )
+        )
     for pid, (n, lon, lat, iso, reg) in PINS.items():
-        cards.append(f'          <a class="visually-hidden" href="travel/{reg}.html" data-place="pin-{pid}" data-lon="{lon}" data-lat="{lat}" data-iso="{iso}">{e(n)}</a>')
-    main = f'''
-    <section class="tc-hero">
-      <p class="kicker">Travel &amp; Chef</p>
-      <h1>Travel &amp; Chef <span class="tc-sub">See the world through nutrition</span></h1>
-      <p class="lede">16 countries and regions, and the dishes I cook from them.</p>
-      <p class="start-tour"><a class="btn-start" href="travel/{REGIONS[0]["slug"]}.html">Start in {e(REGIONS[0]["en"])} →</a></p>
-      <p class="start-hint">Or tap a pin on the globe, or pick a region.</p>
-      <p class="tc-links"><a href="{FB}">Fan page</a></p>
-    </section>
+        pins.append(
+            '        <a class="visually-hidden" href="travel/{reg}.html" data-place="pin-{pid}" data-lon="{lon}" data-lat="{lat}" data-iso="{iso}">{name}</a>'.format(
+                reg=reg, pid=pid, lon=lon, lat=lat, iso=iso, name=e(n)
+            )
+        )
+    main = (
+        '\n  <div class="hub-head">\n'
+        '    <p class="kicker">Travel &amp; Chef</p>\n'
+        '    <h1>Travel &amp; Chef</h1>\n'
+        '    <p class="lede">16 countries and regions, and the dishes I cook from them.</p>\n'
+        '  </div>\n'
+        '\n'
+        '  <div class="globe-block globe-block--travel" data-globe data-layout="hub" data-navigate data-lon="121" data-lat="23.7" data-duration="250" data-visited="{allv}">\n'
+        '    <figure class="map-hero globe-fallback">\n'
+        '      <div class="map-frame">\n'
+        '        <img src="images/travel-map.svg" width="640" height="640" alt="Countries Kristen has visited, shown on a globe">\n'
+        '      </div>\n'
+        '      <figcaption class="map-credit">Map data: Natural Earth</figcaption>\n'
+        '    </figure>\n'
+        '    <div class="globe-ui" hidden>\n'
+        '      <div class="globe-stage">\n'
+        '        <canvas class="globe-canvas" role="img" aria-label="Globe of places I have visited. Hover a region, or drag to turn."></canvas>\n'
+        '        <div class="globe-pins"></div>\n'
+        '      </div>\n'
+        '      <p class="map-credit">Map data: Natural Earth</p>\n'
+        '    </div>\n'
+        '    <div class="hub-overlay">\n'
+        '      <div class="hub-card-slot" aria-live="polite">\n'
+        '{cards}\n'
+        '      </div>\n'
+        '      <nav class="globe-nav hub-places hub-places--grid" aria-label="Regions">\n'
+        '{buttons}\n'
+        '{pins}\n'
+        '      </nav>\n'
+        '      <p class="hub-extra"><a class="hub-btn hub-btn--recipes" href="travel/recipes.html">Recipes</a></p>\n'
+        '    </div>\n'
+        '  </div>\n'
+    ).format(allv=allv, cards="\n".join(preview_cards), buttons="\n".join(buttons), pins="\n".join(pins))
+    return page("", "Travel &amp; Chef", "Travel and kitchen: see the world through nutrition.", "page-travel page-hub", main,
+                '<script src="js/nav.js" defer></script>\n<script src="js/globe.js" defer></script>\n<script src="js/hub.js" defer></script>')
 
-    <section class="globe-section" aria-label="Regions">
-      <div class="globe-block globe-block--travel" data-globe data-navigate data-lon="128" data-lat="22" data-visited="{allv}">
-        <figure class="map-hero globe-fallback">
-          <div class="map-frame">
-            <img src="images/travel-map.svg" width="640" height="640" alt="Countries Kristen has visited, shown on a globe">
-          </div>
-          <figcaption class="map-credit">Map data: Natural Earth</figcaption>
-        </figure>
-        <div class="globe-ui" hidden>
-          <div class="globe-stage">
-            <canvas class="globe-canvas" role="img" aria-label="Draggable globe. Countries Kristen has visited are filled in."></canvas>
-            <div class="globe-pins"></div>
-          </div>
-          <p class="map-credit">Map data: Natural Earth</p>
-        </div>
-        <nav class="globe-nav region-cards" aria-label="Regions">
-{chr(10).join(cards)}
-        </nav>
-      </div>
-      <p class="note tc-note">2010 – 2012: I also led group study tours as a tour manager.</p>
-    </section>
-'''
-    return page("", "Travel &amp; Chef", "Travel and kitchen: see the world through nutrition.", "page-travel page-tc", main,
-                '<script src="js/nav.js" defer></script>\n<script src="js/globe.js" defer></script>\n<script src="js/travel.js" defer></script>')
+def recipe_index_card(r, region):
+    img = "images/chef/chef_{}.webp".format(r["slug"])
+    kicker = e(HUB[region["slug"]]["button"]) if region else e((r.get("group") or "Recipe").upper())
+    note = r.get("note") or ""
+    if r["status"] in ("full", "partial") and not r.get("video"):
+        attr = ' href="#recipe-{slug}" data-recipe="recipe-{slug}"'.format(slug=r["slug"])
+        cue = "Recipe \u2192"
+    elif r.get("video") or r.get("source"):
+        attr = ' href="{}"'.format(e(r["source"]))
+        cue = "Video \u2192" if r.get("video") else "Open \u2192"
+    else:
+        attr = ' href="{}.html#kitchen"'.format(region["slug"]) if region else ' href="#"'
+        cue = "Open \u2192"
+    return (
+        '        <li>\n'
+        '          <a class="place-card"{attr}>\n'
+        '            <span class="pc-art has-img"><img src="../{img}" alt="" width="80" height="80" decoding="async" loading="lazy"></span>\n'
+        '            <span class="pc-body">\n'
+        '              <span class="kicker">{kicker}</span>\n'
+        '              <span class="pc-title">{title}</span>\n'
+        '              <span class="pc-text">{note}</span>\n'
+        '            </span>\n'
+        '            <span class="cue" aria-hidden="true">{cue}</span>\n'
+        '          </a>\n'
+        '        </li>'
+    ).format(attr=attr, img=img, kicker=kicker, title=e(r["en"]), note=e(note), cue=cue)
+
+def recipes_page():
+    pre = "../"
+    cards = []
+    articles = []
+    for r in REGIONS:
+        for slug in r["dishes"]:
+            d = RECIPES[slug]
+            cards.append(recipe_index_card(d, r))
+            art = recipe_article(d)
+            if art:
+                articles.append(art)
+    main = (
+        '\n    <nav class="crumb" aria-label="Breadcrumb"><ol>\n'
+        '      <li><a href="../travel.html">Travel &amp; Chef</a></li>\n'
+        '      <li aria-current="page">Recipes</li>\n'
+        '    </ol></nav>\n'
+        '    <section class="recipe-index">\n'
+        '      <p class="kicker">Travel &amp; Chef</p>\n'
+        '      <h1>Recipes</h1>\n'
+        '      <p class="lede">Dishes I cook at home, from the places in Travel &amp; Chef. Open a card for the ingredients and steps.</p>\n'
+        '      <p class="note">2010 \u2013 2012: I also led group study tours as a tour manager. <a href="{fb}">Fan page</a></p>\n'
+        '      <ul class="recipe-grid">\n'
+        '{cards}\n'
+        '      </ul>\n'
+        '      <section class="recipes" id="recipes">\n'
+        '{articles}\n'
+        '      </section>\n'
+        '    </section>\n'
+        '\n'
+        '    <dialog class="recipe-dialog" aria-label="Recipe">\n'
+        '      <div class="dialog-in">\n'
+        '        <form method="dialog"><button class="dialog-close" aria-label="Close">\u00d7</button></form>\n'
+        '        <div class="dialog-body"></div>\n'
+        '      </div>\n'
+        '    </dialog>\n'
+    ).format(fb=FB, cards="\n".join(cards), articles="\n".join(articles))
+    return page(pre, "Recipes \u00b7 Travel &amp; Chef", "Recipes from Travel &amp; Chef.", "page-travel page-recipes", main,
+                '<script src="{pre}js/nav.js" defer></script>\n<script src="{pre}js/travel.js" defer></script>'.format(pre=pre))
+
 
 def manifest():
     """One row per card that gets art. Cards without a real photo keep their icon and get no row."""
@@ -555,6 +681,7 @@ open(os.path.join(D, "travel.html"), "w").write(mainpage())
 os.makedirs(os.path.join(D, "travel"), exist_ok=True)
 for i, r in enumerate(REGIONS):
     open(os.path.join(D, "travel", r["slug"] + ".html"), "w").write(subpage(i, r))
+open(os.path.join(D, "travel", "recipes.html"), "w").write(recipes_page())
 open(os.path.join(D, "chef.html"), "w").write('''<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -273,9 +273,10 @@
     if (!ui || !canvas || !stage || !nav) return;
 
     var isHorizon = block.getAttribute("data-layout") === "horizon";
+    var isHub = block.getAttribute("data-layout") === "hub";
     var duration = parseFloat(block.getAttribute("data-duration"));
     if (!duration) duration = 250;
-    var navigate = isHorizon || block.hasAttribute("data-navigate");
+    var navigate = isHorizon || isHub || block.hasAttribute("data-navigate");
     var places = parsePlaces(nav);
     var homeLon = parseFloat(block.getAttribute("data-lon")) || 0;
     var homeLat = parseFloat(block.getAttribute("data-lat")) || 0;
@@ -614,7 +615,7 @@
     }
 
     /* One short turn, highlight, and navigate or scroll start together. */
-    function selectPlace(id, instant, quiet) {
+    function selectPlace(id, instant, quiet, dur) {
       var place = null;
       for (var i = 0; i < places.length; i++) {
         if (places[i].id === id) {
@@ -633,13 +634,18 @@
       var silent = quiet || instant;
       if (isHorizon && !dockVisible) setDockVisible(true, false);
       selected = place;
-      rotateTo(dest.lon, dest.lat, instantly, null, duration);
+      rotateTo(dest.lon, dest.lat, instantly, null, dur != null ? dur : duration);
       if (!silent) goTo(place);
     }
 
-    /* Other scripts can turn the globe: block.dispatchEvent(new CustomEvent("globe-select", { detail: id })) */
+    /* Other scripts can turn the globe: block.dispatchEvent(new CustomEvent("globe-select", { detail: id or { id, duration, instant, quiet } })) */
     block.addEventListener("globe-select", function (e) {
-      selectPlace(e.detail, false, true);
+      var d = e.detail;
+      if (d && typeof d === "object") {
+        selectPlace(d.id, !!d.instant, d.quiet !== false, d.duration);
+      } else {
+        selectPlace(d, false, true);
+      }
     });
 
     function plain(e) {
