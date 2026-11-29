@@ -19,6 +19,7 @@
   var ids = buttons.map(function (btn) { return btn.getAttribute("data-place"); });
   var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
   var CAN_HOVER = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var NO_HOVER = window.matchMedia("(hover: none)");
   var IDLE_MS = 5500;
   var RESUME_MS = 3000;
   var HOVER_MS = 250;
@@ -27,6 +28,9 @@
   var pointerOn = false;
   var timer = 0;
   var shown = null;
+  /* After a touch preview, stay on that place; do not resume the idle tour. */
+  var lockIdle = false;
+  var armed = null;
   var storeKey = document.body.classList.contains("page-travel")
     ? "hub-place:travel"
     : "hub-place:research";
@@ -63,6 +67,16 @@
     save(id);
   }
 
+  function markSelected(id) {
+    buttons.forEach(function (btn) {
+      if (id && btn.getAttribute("data-place") === id) {
+        btn.setAttribute("aria-current", "true");
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+    });
+  }
+
   function currentButtons() {
     var active = document.activeElement;
     return buttons.some(function (btn) { return btn === active || btn.contains(active); }) ||
@@ -75,12 +89,12 @@
 
   function scheduleNext() {
     clearTimeout(timer);
-    if (paused || REDUCE.matches) return;
+    if (paused || lockIdle || REDUCE.matches) return;
     timer = setTimeout(step, RESUME_MS);
   }
 
   function step() {
-    if (paused || REDUCE.matches) return;
+    if (paused || lockIdle || REDUCE.matches) return;
     index = (index + 1) % ids.length;
     turn(ids[index], IDLE_MS);
     showCard(ids[index]);
@@ -98,8 +112,10 @@
     showCard(id);
   }
 
-  /* Leave the card on the last place. Idle resumes after 3s with no pointer or focus. */
+  /* Leave the card on the last place. Idle resumes after 3s with no pointer or focus,
+     unless a touch preview has locked the selection. */
   function resume() {
+    if (lockIdle) return;
     if (overHub()) return;
     paused = false;
     block.classList.remove("is-hub-hover");
@@ -110,6 +126,19 @@
   function leavingToHub(e) {
     var to = e.relatedTarget;
     return !!(to && (to.closest && (to.closest(".hub-btn[data-place]") || to.closest(".hub-card-slot"))));
+  }
+
+  /* A compatibility mouse click often follows a touch. Remember the pointer type. */
+  var pointerIsTouch = false;
+  document.addEventListener("pointerdown", function (e) {
+    pointerIsTouch = e.pointerType === "touch";
+  }, true);
+
+  /* Touch, or a coarse device with no hover. Keyboard clicks (detail 0) stay direct. */
+  function isTouchTap(e) {
+    if (e.pointerType === "touch" || pointerIsTouch) return true;
+    if (e.detail === 0) return false;
+    return NO_HOVER.matches;
   }
 
   buttons.forEach(function (btn) {
@@ -128,6 +157,17 @@
     btn.addEventListener("focus", function () { pauseOn(id); });
     btn.addEventListener("blur", function () {
       setTimeout(resume, 0);
+    });
+    /* Stop the globe script from navigating on the first tap (it listens on the nav). */
+    btn.addEventListener("click", function (e) {
+      if (!isTouchTap(e)) return;
+      if (armed === id) return;
+      e.preventDefault();
+      e.stopPropagation();
+      armed = id;
+      lockIdle = true;
+      pauseOn(id);
+      markSelected(id);
     });
   });
 
@@ -150,6 +190,9 @@
     showCard(ids[index]);
     paused = false;
     pointerOn = false;
+    lockIdle = false;
+    armed = null;
+    markSelected(null);
     block.classList.remove("is-hub-hover");
     scheduleNext();
   }
