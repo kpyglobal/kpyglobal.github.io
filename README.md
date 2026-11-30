@@ -28,7 +28,7 @@ The header and footer are repeated in every page. If you change navigation or co
 ## Content rules
 
 - Public email: `Kristen.Yang@austin.utexas.edu` only. No phone number anywhere, including the CV PDF.
-- Write "Certified Dietitian, Taiwan". The U.S. RDN is not yet held.
+- Write "Registered Dietitian (RD), Taiwan". The U.S. RDN is not yet held.
 - Do not add facts that are not in the CV. Ask Kristen first.
 
 ## Working together

@@ -8,6 +8,7 @@ Shared progress record for Kristen, Larry and any assistant. Read this first to 
 - [ ] Add field photos (Bengaluru, Lanyu, etc.) (waiting on Kristen)
 - [ ] Research map: labels too small on phones
 - [ ] CV page: short; decide whether the PDF should be the main item
+- [ ] Remove `<meta name="robots" content="noindex, nofollow">` from all pages at go-live
 - [ ] Go live: make repo public, enable Pages from `main`, add DNS in Squarespace (never touch MX). Needs Kristen's approval.
 - [ ] Delete `docs/COLLABORATOR_SETUP.md` once all collaborators are set up
 
@@ -29,6 +30,7 @@ Shared progress record for Kristen, Larry and any assistant. Read this first to 
 
 Format: date, who, what.
 
+- 2026-11-29, Claude: pulled Larry's redesign (PRs #1, #2); pre-publish audit found no phone number, secrets or EXIF in tree or history; fixed README credential wording; removed the kpy@ address from docs. Pages still carry `noindex`.
 - 2026-11-26, Claude: added Google Scholar link to all pages.
 - 2026-11-26, Claude: added `docs/STATUS.md`; collaborator setup guide; handoff rewrite; ORCID link.
 - 2026-11-26, Claude: replaced Eleventy version with v3 static site on `main` (old version stays in git history before `ce3d411`).

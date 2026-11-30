@@ -26,7 +26,7 @@ Once everyone has finished setup, this file can be deleted in a normal Pull Requ
 - Public email: `Kristen.Yang@austin.utexas.edu` only. No phone number anywhere, including `files/CV_Yang.pdf`.
 - Taiwan credential: "Registered Dietitian (RD), Taiwan". The U.S. RDN is not yet held.
 - Do not invent or guess experience, dates, names or awards. Ask Kristen.
-- Never touch DNS or MX records (the mailbox kpy@kristenyang.com depends on them).
+- Never touch DNS or MX records (the domain's email depends on them).
 - The repo is private and the site is not live. Do not enable GitHub Pages or change visibility without Kristen's approval.
 
 ## Prompt for an AI assistant

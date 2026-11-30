@@ -10,7 +10,7 @@ Personal academic site for Kristen Pin-Chun Yang, Ph.D., CDM, CFPP. English only
 
 - GitHub: `kpyglobal/kpyglobal.github.io` (private). Intended to be Kristen's main GitHub personal page and to serve kristenyang.com.
 - Not live. Free GitHub accounts cannot use Pages on private repos. Going live later means: make repo public, enable Pages from `main`, add DNS at Squarespace.
-- **Never touch MX records.** The mailbox kpy@kristenyang.com depends on them.
+- **Never touch MX records.** The domain's email depends on them.
 - Collaborators: Kristen (owner), GeoLarryLai (write, can review and merge PRs). `main` has no branch protection.
 - Workflow: branch, PR, review, merge. No force pushes. Check the remote for new branches or PRs before starting work.
 
