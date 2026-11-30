@@ -118,7 +118,7 @@
     /* Same place already turning: a same-gesture focus/click must not restart it. */
     if (turningTo !== id) {
       turningTo = id;
-      turn(id, REDUCE.matches ? 0 : HOVER_MS);
+      turn(id, HOVER_MS);
     }
     showCard(id);
   }

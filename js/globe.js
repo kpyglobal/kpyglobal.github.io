@@ -9,6 +9,8 @@
     new URL("../images/globe-countries.json", SCRIPT.src).href :
     "images/globe-countries.json";
   var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var DEBUG = false;
+  try { DEBUG = new URLSearchParams(location.search).get("debug") === "1"; } catch (err) {}
   var GRATICULE = makeGraticule(30, 5);
 
   var LANDS_KEY = "globe-countries-v1";
@@ -287,6 +289,12 @@
     var anim = 0;
     var toLon = null;
     var toLat = null;
+    var tweenFrames = 0;
+    var lastTweenFrames = 0;
+    var debugEvents = [];
+    var debugRotates = [];
+    var debugT0 = 0;
+    var debugBox = null;
     var dragging = false;
     var moved = false;
     var lastX = 0;
@@ -571,14 +579,23 @@
 
     function rotateTo(lon, lat, instant, done, dur) {
       var ms = dur != null ? dur : duration;
+      var snap = !!instant || !(ms > 0);
       function finish() {
         anim = 0;
         toLon = null;
         toLat = null;
         block.classList.remove("is-turning");
+        if (DEBUG) {
+          lastTweenFrames = tweenFrames;
+          debugLog("frames=" + lastTweenFrames);
+          renderDebug();
+        }
         if (done) done();
       }
-      if (instant || REDUCE.matches) {
+      if (DEBUG) {
+        debugRotate(rotLon, rotLat, lon, lat, snap, ms);
+      }
+      if (snap) {
         stopAnim();
         rotLon = lon;
         rotLat = lat;
@@ -600,11 +617,14 @@
       var x0 = rotLon;
       var y0 = rotLat;
       var t0 = 0;
+      tweenFrames = 0;
       block.classList.add("is-turning");
       function step(now) {
         /* Start the clock on the first frame. iOS often delays rAF until the
            finger lifts; a wall-clock start would skip the whole tween. */
         if (!t0) t0 = now;
+        tweenFrames += 1;
+        if (DEBUG && (tweenFrames === 1 || tweenFrames % 8 === 0)) renderDebug();
         var t = Math.min(1, (now - t0) / ms);
         var e = easeOut(t);
         rotLon = lerpAngle(x0, lon, e);
@@ -617,8 +637,77 @@
     }
 
     block.getGlobeRotation = function () {
-      return { lon: rotLon, lat: rotLat, toLon: toLon, toLat: toLat, turning: !!anim };
+      return { lon: rotLon, lat: rotLat, toLon: toLon, toLat: toLat, turning: !!anim, frames: lastTweenFrames, reduce: REDUCE.matches };
     };
+
+    function debugMs() {
+      if (!debugT0) debugT0 = performance.now();
+      return Math.round(performance.now() - debugT0);
+    }
+
+    function debugLog(msg) {
+      /* kept for overlay; no console noise */
+    }
+
+    function debugEvent(type, ev) {
+      if (!DEBUG) return;
+      var pt = ev && ev.pointerType ? ev.pointerType : "";
+      debugEvents.push({ t: debugMs(), type: type, pt: pt });
+      if (debugEvents.length > 12) debugEvents.shift();
+      renderDebug();
+    }
+
+    function debugRotate(x0, y0, x1, y1, snap, ms) {
+      debugRotates.push({
+        t: debugMs(),
+        from: [round1(x0), round1(y0)],
+        to: [round1(x1), round1(y1)],
+        instant: !!snap,
+        ms: ms
+      });
+      if (debugRotates.length > 6) debugRotates.shift();
+    }
+
+    function round1(n) {
+      return Math.round(n * 10) / 10;
+    }
+
+    function renderDebug() {
+      if (!DEBUG) return;
+      if (!debugBox) {
+        debugBox = document.createElement("pre");
+        debugBox.id = "globe-debug";
+        debugBox.setAttribute("aria-hidden", "true");
+        debugBox.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:9999;margin:0;max-width:92vw;max-height:45vh;overflow:auto;padding:8px 10px;border-radius:8px;background:rgba(20,18,16,.86);color:#fff;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;pointer-events:none;";
+        document.body.appendChild(debugBox);
+      }
+      var mq = function (q) { return window.matchMedia(q).matches; };
+      var lines = [];
+      lines.push("prm: " + (mq("(prefers-reduced-motion: reduce)") ? "reduce" : "no-preference"));
+      lines.push("hover: " + (mq("(hover: hover)") ? "hover" : "none") + "  pointer: " + (mq("(pointer: fine)") ? "fine" : (mq("(pointer: coarse)") ? "coarse" : "?")));
+      lines.push("tween frames: " + tweenFrames + "  last: " + lastTweenFrames);
+      lines.push("events:");
+      debugEvents.forEach(function (e) {
+        lines.push("  " + e.t + "ms  " + e.type + (e.pt ? " (" + e.pt + ")" : ""));
+      });
+      lines.push("rotateTo:");
+      debugRotates.forEach(function (r) {
+        lines.push("  " + r.t + "ms  " + r.from.join(",") + " → " + r.to.join(",") +
+          "  instant=" + r.instant + "  ms=" + r.ms);
+      });
+      debugBox.textContent = lines.join("\n");
+    }
+
+    if (DEBUG) {
+      ["touchstart", "pointerdown", "mouseover", "focus", "click"].forEach(function (type) {
+        document.addEventListener(type, function (e) {
+          if (!e.target || !e.target.closest) return;
+          if (!e.target.closest("[data-globe], .hub-btn, .hub-card-slot")) return;
+          debugEvent(type, e);
+        }, true);
+      });
+      renderDebug();
+    }
 
     function dockShouldShow() {
       var y = window.scrollY || 0;
@@ -696,7 +785,7 @@
       });
       fillCard(card, place);
       var dest = aim(place.lon, place.lat);
-      var instantly = instant || REDUCE.matches;
+      var instantly = !!instant;
       var silent = quiet || instant;
       var leaving = !silent && place.href && place.href.charAt(0) !== "#" && navigate &&
         new URL(place.href, location.href).pathname !== location.pathname;
@@ -788,6 +877,9 @@
       new ResizeObserver(resize).observe(isHorizon ? ui : stage);
     } else {
       window.addEventListener("resize", resize);
+    }
+    if (window.visualViewport) {
+      visualViewport.addEventListener("resize", resize);
     }
 
     if (isHorizon) {
