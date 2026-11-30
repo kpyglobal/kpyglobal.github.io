@@ -220,7 +220,6 @@ def page(pre, title, desc, body_class, main, scripts):
 <title>{title} | Kristen Pin-Chun Yang</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#F7F7F6">
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{pre}styles.css?v={ASSET_V}" as="style">
 <link rel="preload" href="{pre}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -676,7 +675,6 @@ open(os.path.join(D, "chef.html"), "w").write('''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <title>Travel &amp; Chef | Kristen Pin-Chun Yang</title>
 <meta http-equiv="refresh" content="0; url=travel.html">
 <link rel="canonical" href="travel.html">
