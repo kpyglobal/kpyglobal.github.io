@@ -1809,6 +1809,14 @@ html:active-view-transition-type(sub-to-sub) .globe-block.globe-on .globe-stage 
   }
   .region-card:hover .cue, .place-card:hover .cue { background: var(--page-dark); color: #fff; border-color: var(--page-dark); }
 }
+@media (hover: none) {
+  .hub-card-slot .place-card.is-on .cue,
+  .hub-card-slot .region-card.is-on .cue {
+    background: var(--page-dark);
+    color: #fff;
+    border-color: var(--page-dark);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .region-card, .place-card, .pn, .btn-start { transition: none; }
   .region-card:hover, .place-card:hover, .pn:hover, .btn-start:hover, .region-card:active, .place-card:active, .pn:active { transform: none; }

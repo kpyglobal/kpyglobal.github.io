@@ -1,3 +1,4 @@
+ASSET_V = '63a38f95'
 """Builds the Travel & Chef pages in draft/: travel.html, travel/<region>.html, travel/recipes.html, chef.html (redirect).
 Data: draft/chef/recipes.json (dishes + simplified recipes) and REGIONS below
 (facts from refs/facebook/travel-history.md, recipes-raw.md, fanpage/index.md).
@@ -221,15 +222,15 @@ def page(pre, title, desc, body_class, main, scripts):
 <meta name="theme-color" content="#F7F7F6">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{pre}styles.css" as="style">
+<link rel="preload" href="{pre}styles.css?v={ASSET_V}" as="style">
 <link rel="preload" href="{pre}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}fonts/fonts.css">
-<link rel="stylesheet" href="{pre}styles.css">
+<link rel="stylesheet" href="{pre}styles.css?v={ASSET_V}">
 <script type="speculationrules">
 {{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"*.pdf"}}}}]}},"eagerness":"moderate"}}],"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"*.pdf"}}}}]}},"eagerness":"moderate"}}]}}
 </script>
-<script src="{pre}js/vt.js"></script>
+<script src="{pre}js/vt.js?v={ASSET_V}"></script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -462,7 +463,7 @@ def subpage(i, r):
     </dialog>
 '''
     return page(pre, f'{r["en"]} · Travel &amp; Chef', r["overview"], "page-travel page-journal", main,
-                f'<script src="{pre}js/nav.js" defer></script>\n<script src="{pre}js/globe.js" defer></script>\n<script src="{pre}js/travel.js" defer></script>')
+                f'<script src="{pre}js/nav.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/globe.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/travel.js?v={ASSET_V}" defer></script>')
 
 HUB = {
     "taiwan": dict(
@@ -580,7 +581,7 @@ def mainpage():
         '  </div>\n'
         ).format(allv=allv, fb=FB, cards="\n".join(preview_cards), buttons="\n".join(buttons), pins="\n".join(pins))
     return page("", "Travel &amp; Chef", "Travel and kitchen: see the world through nutrition.", "page-travel page-hub", main,
-                '<script src="js/nav.js" defer></script>\n<script src="js/globe.js" defer></script>\n<script src="js/hub.js" defer></script>')
+                f'<script src="js/nav.js?v={ASSET_V}" defer></script>\n<script src="js/globe.js?v={ASSET_V}" defer></script>\n<script src="js/hub.js?v={ASSET_V}" defer></script>')
 
 def recipe_index_card(r, region):
     img = "images/chef/chef_{}.webp".format(r["slug"])
@@ -643,7 +644,7 @@ def recipes_page():
         '    </dialog>\n'
     ).format(fb=FB, cards="\n".join(cards), articles="\n".join(articles))
     return page(pre, "Recipes \u00b7 Travel &amp; Chef", "Recipes from Travel &amp; Chef.", "page-travel page-recipes", main,
-                '<script src="{pre}js/nav.js" defer></script>\n<script src="{pre}js/travel.js" defer></script>'.format(pre=pre))
+                f'<script src="{pre}js/nav.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/travel.js?v={ASSET_V}" defer></script>')
 
 
 def manifest():
