@@ -211,7 +211,7 @@ def header(pre, current=True):
   </div>
 </header>'''
 
-def page(pre, title, desc, body_class, main, scripts):
+def page(pre, title, desc, body_class, main, scripts, path):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -219,6 +219,20 @@ def page(pre, title, desc, body_class, main, scripts):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Kristen Pin-Chun Yang</title>
 <meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{title} | Kristen Pin-Chun Yang">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="https://kristenyang.com/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kristen Pin-Chun Yang, global nutrition scientist">
+<meta property="og:url" content="https://kristenyang.com/{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kristen Pin-Chun Yang">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title} | Kristen Pin-Chun Yang">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="https://kristenyang.com/images/og.jpg">
 <meta name="theme-color" content="#F7F7F6">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{pre}styles.css?v={ASSET_V}" as="style">
@@ -462,7 +476,8 @@ def subpage(i, r):
     </dialog>
 '''
     return page(pre, f'{r["en"]} · Travel &amp; Chef', r["overview"], "page-travel page-journal", main,
-                f'<script src="{pre}js/nav.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/globe.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/travel.js?v={ASSET_V}" defer></script>')
+                f'<script src="{pre}js/nav.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/globe.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/travel.js?v={ASSET_V}" defer></script>',
+                f'travel/{r["slug"]}.html')
 
 HUB = {
     "taiwan": dict(
@@ -580,7 +595,8 @@ def mainpage():
         '  </div>\n'
         ).format(allv=allv, fb=FB, cards="\n".join(preview_cards), buttons="\n".join(buttons), pins="\n".join(pins))
     return page("", "Travel &amp; Chef", "Travel and kitchen: see the world through nutrition.", "page-travel page-hub", main,
-                f'<script src="js/nav.js?v={ASSET_V}" defer></script>\n<script src="js/globe.js?v={ASSET_V}" defer></script>\n<script src="js/hub.js?v={ASSET_V}" defer></script>')
+                f'<script src="js/nav.js?v={ASSET_V}" defer></script>\n<script src="js/globe.js?v={ASSET_V}" defer></script>\n<script src="js/hub.js?v={ASSET_V}" defer></script>',
+                "travel.html")
 
 def recipe_index_card(r, region):
     img = "images/chef/chef_{}.webp".format(r["slug"])
@@ -643,7 +659,8 @@ def recipes_page():
         '    </dialog>\n'
     ).format(fb=FB, cards="\n".join(cards), articles="\n".join(articles))
     return page(pre, "Recipes \u00b7 Travel &amp; Chef", "Recipes from Travel &amp; Chef.", "page-travel page-recipes", main,
-                f'<script src="{pre}js/nav.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/travel.js?v={ASSET_V}" defer></script>')
+                f'<script src="{pre}js/nav.js?v={ASSET_V}" defer></script>\n<script src="{pre}js/travel.js?v={ASSET_V}" defer></script>',
+                "travel/recipes.html")
 
 
 def manifest():
