@@ -22,7 +22,7 @@
   var COARSE = window.matchMedia("(hover: none), (pointer: coarse)");
   var IDLE_MS = 5500;
   var RESUME_MS = 3000;
-  var HOVER_MS = 250;
+  var HOVER_MS = 300;
   var TAP_GAP = 800;
   var index = 0;
   var paused = false;
@@ -49,6 +49,7 @@
   }
 
   function turn(id, dur) {
+    turningTo = id;
     block.dispatchEvent(new CustomEvent("globe-select", {
       detail: { id: id, duration: dur, quiet: true }
     }));
@@ -106,13 +107,19 @@
     timer = setTimeout(step, IDLE_MS + RESUME_MS);
   }
 
+  var turningTo = null;
+
   function pauseOn(id) {
     paused = true;
     clearTimeout(timer);
     block.classList.add("is-hub-hover");
     var at = ids.indexOf(id);
     if (at >= 0) index = at;
-    turn(id, REDUCE.matches ? 0 : HOVER_MS);
+    /* Same place already turning: a same-gesture focus/click must not restart it. */
+    if (turningTo !== id) {
+      turningTo = id;
+      turn(id, REDUCE.matches ? 0 : HOVER_MS);
+    }
     showCard(id);
   }
 
@@ -160,10 +167,12 @@
   }
 
   function arm(id) {
-    armed = id;
-    armedAt = Date.now();
+    if (armed !== id) {
+      armed = id;
+      armedAt = Date.now();
+      pauseOn(id);
+    }
     lockIdle = true;
-    pauseOn(id);
     markSelected(id);
   }
 
@@ -221,6 +230,7 @@
     lockIdle = false;
     armed = null;
     armedAt = 0;
+    turningTo = null;
     markSelected(null);
     block.classList.remove("is-hub-hover");
     scheduleNext();

@@ -285,6 +285,8 @@
     var rotLat = homeLat;
     var selected = null;
     var anim = 0;
+    var toLon = null;
+    var toLat = null;
     var dragging = false;
     var moved = false;
     var lastX = 0;
@@ -558,40 +560,65 @@
         cancelAnimationFrame(anim);
         anim = 0;
       }
+      toLon = null;
+      toLat = null;
+    }
+
+    function sameAim(aLon, aLat, bLon, bLat) {
+      var dLon = ((bLon - aLon + 540) % 360) - 180;
+      return Math.abs(dLon) < 0.2 && Math.abs(bLat - aLat) < 0.2;
     }
 
     function rotateTo(lon, lat, instant, done, dur) {
-      stopAnim();
       var ms = dur != null ? dur : duration;
       function finish() {
+        anim = 0;
+        toLon = null;
+        toLat = null;
         block.classList.remove("is-turning");
         if (done) done();
       }
-      block.classList.add("is-turning");
       if (instant || REDUCE.matches) {
+        stopAnim();
         rotLon = lon;
         rotLat = lat;
         draw();
         finish();
         return;
       }
+      /* Already there, or already easing to this place: do not snap or restart. */
+      if (sameAim(rotLon, rotLat, lon, lat)) {
+        if (done) done();
+        return;
+      }
+      if (anim && toLon != null && sameAim(toLon, toLat, lon, lat)) {
+        return;
+      }
+      stopAnim();
+      toLon = lon;
+      toLat = lat;
       var x0 = rotLon;
       var y0 = rotLat;
-      var t0 = performance.now();
+      var t0 = 0;
+      block.classList.add("is-turning");
       function step(now) {
+        /* Start the clock on the first frame. iOS often delays rAF until the
+           finger lifts; a wall-clock start would skip the whole tween. */
+        if (!t0) t0 = now;
         var t = Math.min(1, (now - t0) / ms);
         var e = easeOut(t);
         rotLon = lerpAngle(x0, lon, e);
         rotLat = y0 + (lat - y0) * e;
         draw();
         if (t < 1) anim = requestAnimationFrame(step);
-        else {
-          anim = 0;
-          finish();
-        }
+        else finish();
       }
       anim = requestAnimationFrame(step);
     }
+
+    block.getGlobeRotation = function () {
+      return { lon: rotLon, lat: rotLat, toLon: toLon, toLat: toLat, turning: !!anim };
+    };
 
     function dockShouldShow() {
       var y = window.scrollY || 0;

@@ -1,4 +1,4 @@
-ASSET_V = '60949bef'
+ASSET_V = '2f595cad'
 """Builds the Travel & Chef pages in draft/: travel.html, travel/<region>.html, travel/recipes.html, chef.html (redirect).
 Data: draft/chef/recipes.json (dishes + simplified recipes) and REGIONS below
 (facts from refs/facebook/travel-history.md, recipes-raw.md, fanpage/index.md).
